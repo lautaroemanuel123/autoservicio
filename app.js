@@ -4,7 +4,16 @@ const products = [
   { id: "dulce-de-leche", name: "Dulce de leche", category: "Desayuno y merienda", detail: "Para untar y compartir.", query: "dulce de leche", excludeImageTerms: ["helado", "alfajor", "flan"], emoji: "🫙" },
   { id: "arroz-largo-fino", name: "Arroz largo fino", category: "Almacén", detail: "Un básico para tus comidas.", query: "arroz largo fino", excludeImageTerms: ["leche", "galleta", "vinagre"], emoji: "🍚" },
   { id: "fideos-spaghetti", name: "Fideos spaghetti", category: "Almacén", detail: "Clásicos para cualquier receta.", query: "spaghetti", excludeImageTerms: ["salsa", "lata"], emoji: "🍝" },
-  { id: "aceite-girasol", name: "Aceite de girasol", category: "Almacén", detail: "Un esencial de la cocina.", query: "aceite girasol", excludeImageTerms: ["oliva", "maiz", "coco"], emoji: "🌻" },
+  {
+    id: "aceite-girasol",
+    name: "Aceite de girasol",
+    category: "Almacén",
+    detail: "Un esencial de la cocina.",
+    query: "aceite girasol",
+    excludeImageTerms: ["oliva", "maiz", "coco"],
+    imageUrl: "https://alberdisa.vteximg.com.br/arquivos/ids/179652/ACEITE.png?v=638602975804930000",
+    emoji: "🌻"
+  },
   { id: "harina-00", name: "Harina 00", category: "Almacén", detail: "Para cocinar y preparar tus recetas.", query: "harina", excludeImageTerms: ["maiz", "garbanzo", "almendra"], emoji: "🌾" },
   { id: "harina-000", name: "Harina 000", category: "Almacén", detail: "Ideal para panes, pizzas y masas.", query: "harina 000", excludeImageTerms: ["maiz", "garbanzo"], emoji: "🌾" },
   { id: "harina-0000", name: "Harina 0000", category: "Almacén", detail: "Para repostería y preparaciones suaves.", query: "harina 0000", excludeImageTerms: ["maiz", "garbanzo"], emoji: "🌾" },
@@ -20,7 +29,16 @@ const products = [
   { id: "galletitas-dulces", name: "Galletitas dulces", category: "Desayuno y merienda", detail: "Para acompañar el mate o el café.", query: "galletitas", excludeImageTerms: ["saladas", "agua", "arroz"], emoji: "🍪" },
   { id: "tostadas", name: "Tostadas", category: "Desayuno y merienda", detail: "Un clásico para el desayuno.", query: "tostadas", excludeImageTerms: ["queso", "untable"], emoji: "🍞" },
 
-  { id: "agua-mineral", name: "Agua mineral", category: "Bebidas", detail: "Consultá las opciones disponibles.", query: "agua mineral", excludeImageTerms: ["saborizada", "tonica"], emoji: "💧" },
+  {
+    id: "agua-mineral",
+    name: "Agua mineral",
+    category: "Bebidas",
+    detail: "Consultá las opciones disponibles.",
+    query: "agua mineral",
+    excludeImageTerms: ["saborizada", "tonica"],
+    imageUrl: "https://acdn-us.mitiendanube.com/stores/006/038/294/products/agua-mineral-glaciar-sin-gas-500ml-pack-x-12un-9c409bd92e4a165ec717894042324813-1024-1024.webp",
+    emoji: "💧"
+  },
   { id: "gaseosa-cola", name: "Gaseosa cola", category: "Bebidas", detail: "Una opción para compartir.", query: "cola", excludeImageTerms: ["zero", "light", "helado"], emoji: "🥤" },
   { id: "jugo-naranja", name: "Jugo de naranja", category: "Bebidas", detail: "Para acompañar tus comidas.", query: "jugo naranja", excludeImageTerms: ["polvo", "helado"], emoji: "🍊" },
   { id: "soda", name: "Soda", category: "Bebidas", detail: "Ideal para la mesa de todos los días.", query: "agua con gas", excludeImageTerms: ["bicarbonato", "limpieza", "caustica"], emoji: "🫧" },
@@ -31,8 +49,8 @@ const products = [
   { id: "monster-zero", name: "Monster Energy Zero Sugar", category: "Bebidas energéticas", detail: "Versión sin azúcar.", query: "monster zero sugar", excludeImageTerms: [], emoji: "⚡" },
   { id: "monster-ultra", name: "Monster Ultra", category: "Bebidas energéticas", detail: "Sabor Ultra, sin azúcar.", query: "monster ultra", excludeImageTerms: ["paradise", "watermelon", "violet", "fiesta", "rosa", "gold", "sunrise", "blue", "red", "black"], emoji: "⚡" },
   { id: "monster-mango-loco", name: "Monster Mango Loco", category: "Bebidas energéticas", detail: "Sabor mango.", query: "monster mango loco", excludeImageTerms: [], emoji: "🥭" },
-  { id: "monster-pipeline-punch", name: "Monster Pipeline Punch", category: "Bebidas energéticas", detail: "Sabor frutal.", query: "monster pipeline punch", excludeImageTerms: [], emoji: " Punch" },
-  { id: "monster-pacific-punch", name: "Monster Pacific Punch", category: "Bebidas energéticas", detail: "Sabor punch frutal.", query: "monster pacific punch", excludeImageTerms: [], emoji: "punch" },
+  { id: "monster-pipeline-punch", name: "Monster Pipeline Punch", category: "Bebidas energéticas", detail: "Sabor frutal.", query: "monster pipeline punch", excludeImageTerms: [], emoji: "🍹" },
+  { id: "monster-pacific-punch", name: "Monster Pacific Punch", category: "Bebidas energéticas", detail: "Sabor punch frutal.", query: "monster pacific punch", excludeImageTerms: [], emoji: "🍹" },
   { id: "monster-ultra-paradise", name: "Monster Ultra Paradise", category: "Bebidas energéticas", detail: "Sabor cítrico y frutal.", query: "monster ultra paradise", excludeImageTerms: [], emoji: "🌿" },
   { id: "monster-ultra-watermelon", name: "Monster Ultra Watermelon", category: "Bebidas energéticas", detail: "Sabor sandía.", query: "monster ultra watermelon", excludeImageTerms: [], emoji: "🍉" },
   { id: "monster-ultra-violet", name: "Monster Ultra Violet", category: "Bebidas energéticas", detail: "Sabor frutal.", query: "monster ultra violet", excludeImageTerms: [], emoji: "🍇" },
@@ -57,21 +75,21 @@ const products = [
   { id: "queso-rallado", name: "Queso rallado", category: "Lácteos y frescos", detail: "Un toque para pastas y comidas.", query: "queso rallado", excludeImageTerms: ["cremoso"], emoji: "🧀" },
   { id: "huevos", name: "Huevos", category: "Lácteos y frescos", detail: "Un ingrediente para muchas recetas.", query: "huevos", excludeImageTerms: ["kinder", "flan", "postre", "galleta", "chocolate", "pascua"], emoji: "🥚" },
 
-  { id: "tomate", name: "Tomate", category: "Verduras", detail: "Verdura fresca para tus comidas.", query: "tomate", excludeImageTerms: ["pure", "salsa", "triturado", "lata"], emoji: "🍅" },
-  { id: "papa", name: "Papa", category: "Verduras", detail: "Un básico para cocinar.", query: "papa", excludeImageTerms: ["fritas", "snack", "chips", "pure", "bolsa"], emoji: "🥔" },
-  { id: "cebolla", name: "Cebolla", category: "Verduras", detail: "Para sumar sabor a tus recetas.", query: "cebolla", excludeImageTerms: ["snack", "frita", "polvo"], emoji: "🧅" },
-  { id: "zanahoria", name: "Zanahoria", category: "Verduras", detail: "Fresca y versátil para tus comidas.", query: "zanahoria", excludeImageTerms: ["jugo", "pure", "torta"], emoji: "🥕" },
-  { id: "lechuga", name: "Lechuga", category: "Verduras", detail: "Ideal para ensaladas.", query: "lechuga", excludeImageTerms: [], emoji: "🥬" },
-  { id: "morron", name: "Morrón", category: "Verduras", detail: "Consultá colores disponibles.", query: "morron", excludeImageTerms: ["lata", "asado"], emoji: "🫑" },
-  { id: "zapallo", name: "Zapallo", category: "Verduras", detail: "Para sopas, purés y guisos.", query: "zapallo", excludeImageTerms: ["pure", "semillas"], emoji: "🎃" },
-  { id: "ajo", name: "Ajo", category: "Verduras", detail: "Un toque de sabor para cocinar.", query: "ajo", excludeImageTerms: ["polvo", "pasta"], emoji: "🧄" },
-  { id: "pepino", name: "Pepino", category: "Verduras", detail: "Fresco para ensaladas.", query: "pepino", excludeImageTerms: ["encurtido", "vinagre"], emoji: "🥒" },
-  { id: "berenjena", name: "Berenjena", category: "Verduras", detail: "Para preparar distintas comidas.", query: "berenjena", excludeImageTerms: ["escabeche"], emoji: "🍆" },
-  { id: "acelga", name: "Acelga", category: "Verduras", detail: "Una opción para tartas y salteados.", query: "acelga", excludeImageTerms: [], emoji: "🥬" },
-  { id: "espinaca", name: "Espinaca", category: "Verduras", detail: "Para ensaladas y preparaciones.", query: "espinaca", excludeImageTerms: ["crema", "tarta"], emoji: "🥬" },
-  { id: "zucchini", name: "Zucchini", category: "Verduras", detail: "Versátil para cocinar.", query: "zucchini", excludeImageTerms: [], emoji: "🥒" },
+  { id: "tomate", name: "Tomate", category: "Verduras", detail: "Verdura fresca para tus comidas.", query: "tomate", excludeImageTerms: ["pure", "salsa", "triturado", "lata"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0277/front_es.4.400.jpg", emoji: "🍅" },
+  { id: "papa", name: "Papa", category: "Verduras", detail: "Un básico para cocinar.", query: "papa", excludeImageTerms: ["fritas", "snack", "chips", "pure", "bolsa"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0123/front_es.4.400.jpg", emoji: "🥔" },
+  { id: "cebolla", name: "Cebolla", category: "Verduras", detail: "Para sumar sabor a tus recetas.", query: "cebolla", excludeImageTerms: ["snack", "frita", "polvo"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0086/front_es.4.400.jpg", emoji: "🧅" },
+  { id: "zanahoria", name: "Zanahoria", category: "Verduras", detail: "Fresca y versátil para tus comidas.", query: "zanahoria", excludeImageTerms: ["jugo", "pure", "torta"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0017/front_es.4.400.jpg", emoji: "🥕" },
+  { id: "lechuga", name: "Lechuga", category: "Verduras", detail: "Ideal para ensaladas.", query: "lechuga", excludeImageTerms: [], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0161/front_es.4.400.jpg", emoji: "🥬" },
+  { id: "morron", name: "Morrón", category: "Verduras", detail: "Consultá colores disponibles.", query: "morron", excludeImageTerms: ["lata", "asado"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0208/front_es.4.400.jpg", emoji: "🫑" },
+  { id: "zapallo", name: "Zapallo", category: "Verduras", detail: "Para sopas, purés y guisos.", query: "zapallo", excludeImageTerms: ["pure", "semillas"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0307/front_es.4.400.jpg", emoji: "🎃" },
+  { id: "ajo", name: "Ajo", category: "Verduras", detail: "Un toque de sabor para cocinar.", query: "ajo", excludeImageTerms: ["polvo", "pasta"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0109/front_es.4.400.jpg", emoji: "🧄" },
+  { id: "pepino", name: "Pepino", category: "Verduras", detail: "Fresco para ensaladas.", query: "pepino", excludeImageTerms: ["encurtido", "vinagre"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0185/front_es.4.400.jpg", emoji: "🥒" },
+  { id: "berenjena", name: "Berenjena", category: "Verduras", detail: "Para preparar distintas comidas.", query: "berenjena", excludeImageTerms: ["escabeche"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0222/front_es.4.400.jpg", emoji: "🍆" },
+  { id: "acelga", name: "Acelga", category: "Verduras", detail: "Una opción para tartas y salteados.", query: "acelga", excludeImageTerms: [], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0178/front_es.4.400.jpg", emoji: "🥬" },
+  { id: "espinaca", name: "Espinaca", category: "Verduras", detail: "Para ensaladas y preparaciones.", query: "espinaca", excludeImageTerms: ["crema", "tarta"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0192/front_es.4.400.jpg", emoji: "🥬" },
+  { id: "zucchini", name: "Zucchini", category: "Verduras", detail: "Versátil para cocinar.", query: "zucchini", excludeImageTerms: [], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0246/front_es.4.400.jpg", emoji: "🥒" },
   { id: "brocoli", name: "Brócoli", category: "Verduras", detail: "Para acompañar tus comidas.", query: "brocoli", excludeImageTerms: ["filet", "salmon", "puree", "croustis", "chips", "bouchees"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/409/8977/front_es.5.400.jpg", emoji: "🥦" },
-  { id: "batata", name: "Batata", category: "Verduras", detail: "Para preparar al horno o en puré.", query: "batata", excludeImageTerms: ["fritas", "snack", "chips", "dulce"], emoji: "🍠" },
+  { id: "batata", name: "Batata", category: "Verduras", detail: "Para preparar al horno o en puré.", query: "batata", excludeImageTerms: ["fritas", "snack", "chips", "dulce"], imageUrl: "https://images.openfoodfacts.net/images/products/000/002/004/0147/front_es.4.400.jpg", emoji: "🍠" },
 
   { id: "ramen-jamon-queso", name: "Ramen Arcor jamón y queso", category: "Comidas rápidas", detail: "Sopa instantánea sabor jamón y queso.", query: "ramen", excludeImageTerms: [], emoji: "🍜" },
   { id: "ramen-pollo", name: "Ramen sabor pollo", category: "Comidas rápidas", detail: "Sopa instantánea sabor pollo.", query: "ramen chicken", excludeImageTerms: [], emoji: "🍜" },
@@ -211,7 +229,6 @@ function hasWhiteImageBackground(image) {
       return true;
     });
   } catch (error) {
-    // Si el servidor no envía headers CORS, aceptamos la imagen si cargó bien
     return true;
   }
 }
@@ -244,7 +261,6 @@ function isRelevantImage(product, productName) {
     return true;
   }
 
-  // Requiere que al menos la palabra principal (o la mayoría) coincida
   const matches = queryWords.filter(queryWord =>
     nameWords.some(nameWord =>
       nameWord === queryWord ||
@@ -307,7 +323,6 @@ async function findProductImages(product) {
         return strictUrls;
       }
 
-      // Fallback suave: si ninguna pasó el filtro estricto pero no tiene palabras excluidas
       const fallbackUrls = [...new Set(rawProducts
         .filter(item => {
           const url = item.image_front_url || item.image_front_small_url;
@@ -381,7 +396,8 @@ function processImageQueue() {
 }
 
 function loadProductImage(product, container, image, placeholder) {
-  const imageCandidates = [product.image, product.imageUrl].filter(Boolean);
+  const curatedUrls = [product.image, product.imageUrl].filter(Boolean);
+  const imageCandidates = [...curatedUrls];
   let nextCandidate = 0;
   let remoteSearchQueued = false;
   let imageAccepted = false;
@@ -399,14 +415,16 @@ function loadProductImage(product, container, image, placeholder) {
     }
 
     if (nextCandidate < imageCandidates.length) {
-      image.src = imageCandidates[nextCandidate];
+      const candidate = imageCandidates[nextCandidate];
       nextCandidate += 1;
+      image.dataset.isCurated = curatedUrls.includes(candidate) ? "1" : "0";
+      image.src = candidate;
       return;
     }
 
     if (remoteSearchQueued) {
-      // Si había alguna foto válida aunque no tuviera fondo blanco puro, la usamos antes que el emoji
       if (fallbackToAnyLoaded) {
+        image.dataset.isCurated = "1";
         image.src = fallbackToAnyLoaded;
         fallbackToAnyLoaded = null;
         acceptImage();
@@ -434,7 +452,7 @@ function loadProductImage(product, container, image, placeholder) {
     if (!fallbackToAnyLoaded && image.src) {
       fallbackToAnyLoaded = image.src;
     }
-    if (!hasWhiteImageBackground(image)) {
+    if (image.dataset.isCurated !== "1" && !hasWhiteImageBackground(image)) {
       tryNextImage();
       return;
     }
