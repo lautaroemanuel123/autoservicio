@@ -209,7 +209,7 @@ function iniciarCatalogo() {
   categorias.forEach(categoria => {
     const boton = document.createElement("button");
     boton.type = "button";
-    boton.className = "category";
+    boton.className = "category-button";
     boton.dataset.category = categoria;
     boton.textContent = categoria;
     categoriasBox.appendChild(boton);
@@ -337,7 +337,7 @@ function iniciarCatalogo() {
 
     if (!resultado.length) {
       const vacio = document.createElement("div");
-      vacio.className = "no-results";
+      vacio.className = "empty-state";
 
       const titulo = document.createElement("h3");
       titulo.textContent = "No encontramos productos";
@@ -360,7 +360,7 @@ function iniciarCatalogo() {
 
     resultado.forEach(producto => {
       const tarjeta = document.createElement("article");
-      tarjeta.className = "product";
+      tarjeta.className = "product-card";
 
       const imagenContenedor = document.createElement("div");
       imagenContenedor.className = "product-image";
@@ -369,9 +369,14 @@ function iniciarCatalogo() {
       let indiceCandidato = 0;
 
       const imagen = document.createElement("img");
+      imagen.className = "product-photo";
       imagen.src = candidatos[indiceCandidato];
       imagen.alt = `Empaque comercial de ${producto.n}`;
       imagen.loading = "lazy";
+
+      imagen.addEventListener("load", () => {
+        imagenContenedor.classList.add("has-image");
+      }, { once: true });
 
       imagen.onerror = () => {
         indiceCandidato += 1;
@@ -381,17 +386,29 @@ function iniciarCatalogo() {
         }
 
         imagen.remove();
-        imagenContenedor.classList.add("image-pending");
+        imagenContenedor.classList.add("image-fallback");
 
         const pendiente = document.createElement("span");
         pendiente.className = "image-placeholder";
-        pendiente.textContent = "Imagen del producto pendiente";
 
+        const emoji = document.createElement("span");
+        emoji.className = "placeholder-emoji";
+        emoji.textContent = "🛒";
+
+        const tituloPendiente = document.createElement("span");
+        tituloPendiente.className = "placeholder-caption";
+        tituloPendiente.textContent = producto.n;
+
+        const notaPendiente = document.createElement("span");
+        notaPendiente.className = "placeholder-note";
+        notaPendiente.textContent = "Imagen no disponible";
+
+        pendiente.append(emoji, tituloPendiente, notaPendiente);
         imagenContenedor.appendChild(pendiente);
       };
 
       const etiqueta = document.createElement("span");
-      etiqueta.className = "product-tag";
+      etiqueta.className = "product-category";
       etiqueta.textContent = producto.c;
 
       imagenContenedor.append(imagen, etiqueta);
@@ -407,31 +424,24 @@ function iniciarCatalogo() {
       nombre.textContent = producto.n;
 
       const descripcion = document.createElement("p");
-      descripcion.className = "product-description";
+      descripcion.className = "product-detail";
       descripcion.textContent = producto.d;
 
       const pie = document.createElement("div");
-      pie.className = "product-bottom";
+      pie.className = "product-footer";
 
       const precio = document.createElement("span");
       precio.className = "price";
       precio.textContent = "Consultar precio";
 
-      const consultar = document.createElement("button");
-      consultar.type = "button";
-      consultar.className = "consult";
+      const consultar = document.createElement("a");
+      consultar.href =
+        `https://wa.me/?text=${encodeURIComponent(
+          `Hola, quisiera consultar precio y disponibilidad de ${producto.n}.`
+        )}`;
+      consultar.target = "_blank";
+      consultar.rel = "noopener noreferrer";
       consultar.textContent = "Consultar";
-
-      consultar.addEventListener("click", () => {
-        const mensaje =
-          `Hola, quisiera consultar precio y disponibilidad de ${producto.n}.`;
-
-        window.open(
-          `https://wa.me/?text=${encodeURIComponent(mensaje)}`,
-          "_blank",
-          "noopener,noreferrer"
-        );
-      });
 
       pie.append(precio, consultar);
       info.append(marca, nombre, descripcion, pie);
