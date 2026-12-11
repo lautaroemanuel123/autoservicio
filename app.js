@@ -16,6 +16,9 @@
     "Enlatados y conservas": "#91a84e"
   };
 
+  var IMAGE_BASE_PATH = "img/";
+  var IMAGE_EXTENSION = ".jpg";
+
   var PRODUCTS = [
     { id: "arroz-largo-fino", name: "Arroz largo fino", category: "Almacen", detail: "Un basico para tus comidas.", emoji: "🍚" },
     { id: "fideos-spaghetti", name: "Fideos spaghetti", category: "Almacen", detail: "Clasicos para cualquier receta.", emoji: "🍝" },
@@ -125,6 +128,13 @@
     { id: "duraznos-almibar", name: "Duraznos en almibar", category: "Enlatados y conservas", detail: "Para postres y meriendas.", emoji: "🍑" }
   ];
 
+  function getProductImageSrc(product) {
+    if (product.image) {
+      return product.image;
+    }
+    return IMAGE_BASE_PATH + product.id + IMAGE_EXTENSION;
+  }
+
   function normalizeText(value) {
     return String(value || "")
       .toLowerCase()
@@ -132,14 +142,7 @@
       .replace(/[\u0300-\u036f]/g, "");
   }
 
-  function buildCard(product) {
-    var card = document.createElement("article");
-    card.className = "product-card";
-    card.setAttribute("data-product-id", product.id);
-
-    var imageBox = document.createElement("div");
-    imageBox.className = "product-image";
-
+  function buildPlaceholder(product) {
     var placeholder = document.createElement("span");
     placeholder.className = "image-placeholder image-fallback";
     placeholder.style.setProperty("--pack-color", CATEGORY_COLORS[product.category] || "#d9d9d9");
@@ -160,11 +163,46 @@
     placeholder.appendChild(captionEl);
     placeholder.appendChild(noteEl);
 
+    return placeholder;
+  }
+
+  function buildCard(product) {
+    var card = document.createElement("article");
+    card.className = "product-card";
+    card.setAttribute("data-product-id", product.id);
+
+    var imageBox = document.createElement("div");
+    imageBox.className = "product-image";
+
+    var placeholder = buildPlaceholder(product);
+
+    var imgEl = document.createElement("img");
+    imgEl.className = "product-img";
+    imgEl.alt = product.name;
+    imgEl.loading = "lazy";
+    imgEl.style.display = "none";
+
+    imgEl.onload = function () {
+      imgEl.style.display = "";
+      placeholder.style.display = "none";
+      imageBox.classList.add("has-photo");
+    };
+
+    imgEl.onerror = function () {
+      imgEl.onerror = null;
+      imgEl.remove();
+      placeholder.style.display = "";
+      imageBox.classList.remove("has-photo");
+    };
+
+    imgEl.src = getProductImageSrc(product);
+
     var badgeEl = document.createElement("span");
     badgeEl.className = "product-category";
     badgeEl.textContent = product.category;
 
     imageBox.appendChild(placeholder);
+    imageBox.appendChild(imgEl);
     imageBox.appendChild(badgeEl);
 
     var infoBox = document.createElement("div");
