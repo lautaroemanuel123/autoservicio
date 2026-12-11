@@ -14,7 +14,9 @@ const BASE_IMAGENES = "img/";
 
 const IMAGENES_RESPALDO = {
   "Arroz largo fino":
-    "https://images.openfoodfacts.org/images/products/779/487/000/1344/front_es.3.400.jpg"
+    "https://images.openfoodfacts.org/images/products/779/487/000/1344/front_es.3.400.jpg",
+  "Fideos spaghetti":
+    "https://images.openfoodfacts.org/images/products/000/002/004/1526/front_fr.9.400.jpg"
 };
 
 /* =====================================================
