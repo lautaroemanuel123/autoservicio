@@ -7,9 +7,9 @@
 const BASE_IMAGENES = "img/";
 
 /*
-  Respaldo con URLs reales obtenidas en búsqueda web para productos
+  Respaldo con URLs reales verificadas en búsqueda web para productos
   del catálogo. La ruta local por empresa tiene prioridad primero.
-  No se utilizan imágenes generadas ni se inventan fotografías.
+  Los productos sin URL verificada usan su ruta local en BASE_IMAGENES.
 */
 
 const IMAGENES_RESPALDO = {
@@ -32,7 +32,11 @@ const IMAGENES_RESPALDO = {
   "Puré de tomate":
     "https://images.openfoodfacts.org/images/products/779/058/022/1904/front_es.15.400.jpg",
   "Yerba mate":
-    "https://images.openfoodfacts.org/images/products/784/001/300/0337/front_es.3.400.jpg"
+    "https://images.openfoodfacts.org/images/products/784/001/300/0337/front_es.3.400.jpg",
+  "Dulce de leche":
+    "https://images.openfoodfacts.org/images/products/779/482/000/0885/front_fr.3.400.jpg", //
+  "Monster Energy Original":
+    "https://images.openfoodfacts.org/images/products/706/476/669/0380/front_es.3.400.jpg" //
 };
 
 /* =====================================================
