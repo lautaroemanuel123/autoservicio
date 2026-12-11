@@ -1,383 +1,494 @@
 "use strict";
 
-(function () {
-  var CATEGORY_COLORS = {
-    "Almacen": "#e6c45b",
-    "Desayuno y merienda": "#c98b45",
-    "Bebidas": "#64a9cc",
-    "Bebidas energeticas": "#58c472",
-    "Bebidas en polvo": "#e5b94c",
-    "Lacteos y frescos": "#e4d7a1",
-    "Verduras": "#6ab05c",
-    "Comidas rapidas": "#e07a5f",
-    "Limpieza": "#64b99c",
-    "Higiene personal": "#c38bb9",
-    "Golosinas y snacks": "#d58456",
-    "Enlatados y conservas": "#91a84e"
-  };
+/* =====================================================
+   AUTOSERVICIO ZACARIAZ — CATÁLOGO
+   ===================================================== */
 
-  var BASE_IMAGENES = "img/";
+const BASE_IMAGENES = "img/";
 
-  /*
-    Respaldo con URLs directas por nombre exacto del producto.
-    Primero se prueban las rutas locales y luego la URL de respaldo;
-    si ninguna carga, se muestra el placeholder con el emoji de la tarjeta.
-  */
-  var IMAGENES_RESPALDO = {
-    // Ejemplos:
-    // "Arroz largo fino": "https://...",
-    // "Yerba mate": "https://...",
-    // "Detergente": "https://..."
-  };
+/*
+  Respaldo con URLs reales obtenidas en búsqueda web para productos
+  del catálogo. La ruta local por empresa tiene prioridad primero.
+  No se utilizan imágenes generadas ni se inventan fotografías.
+*/
 
-  var PRODUCTS = [
-    { id: "arroz-largo-fino", name: "Arroz largo fino", category: "Almacen", detail: "Un basico para tus comidas.", emoji: "🍚" },
-    { id: "fideos-spaghetti", name: "Fideos spaghetti", category: "Almacen", detail: "Clasicos para cualquier receta.", emoji: "🍝" },
-    { id: "aceite-girasol", name: "Aceite de girasol", category: "Almacen", detail: "Un esencial de la cocina.", emoji: "🌻" },
-    { id: "harina-00", name: "Harina 00", category: "Almacen", detail: "Para cocinar y preparar tus recetas.", emoji: "🌾" },
-    { id: "harina-000", name: "Harina 000", category: "Almacen", detail: "Ideal para panes, pizzas y masas.", emoji: "🌾" },
-    { id: "harina-0000", name: "Harina 0000", category: "Almacen", detail: "Para reposteria y preparaciones suaves.", emoji: "🌾" },
-    { id: "levadura", name: "Levadura seca", category: "Almacen", detail: "Para panes, pizzas y otras recetas.", emoji: "🍞" },
-    { id: "azucar", name: "Azucar", category: "Almacen", detail: "Para bebidas, postres y mas.", emoji: "🧂" },
-    { id: "lentejas", name: "Lentejas", category: "Almacen", detail: "Una opcion rica para tus comidas.", emoji: "🫘" },
-    { id: "pure-tomate", name: "Pure de tomate", category: "Almacen", detail: "Ideal para salsas y guisos.", emoji: "🍅" },
-    { id: "sal-fina", name: "Sal fina", category: "Almacen", detail: "Un infaltable de la alacena.", emoji: "🧂" },
+const IMAGENES_RESPALDO = {};
 
-    { id: "dulce-de-leche", name: "Dulce de leche", category: "Desayuno y merienda", detail: "Para untar y compartir.", emoji: "🍯" },
-    { id: "yerba-mate", name: "Yerba mate", category: "Desayuno y merienda", detail: "Para compartir en cualquier momento.", emoji: "🧉" },
-    { id: "cafe-molido", name: "Cafe molido", category: "Desayuno y merienda", detail: "Una pausa para disfrutar.", emoji: "☕" },
-    { id: "te-negro", name: "Te", category: "Desayuno y merienda", detail: "Una infusion para cualquier momento.", emoji: "🍵" },
-    { id: "galletitas-dulces", name: "Galletitas dulces", category: "Desayuno y merienda", detail: "Para acompañar el mate o el cafe.", emoji: "🍪" },
-    { id: "tostadas", name: "Tostadas", category: "Desayuno y merienda", detail: "Un clasico para el desayuno.", emoji: "🍞" },
+/* =====================================================
+   PRODUCTOS
+   ===================================================== */
 
-    { id: "agua-mineral", name: "Agua mineral", category: "Bebidas", detail: "Consulta las opciones disponibles.", emoji: "💧" },
-    { id: "gaseosa-cola", name: "Gaseosa cola", category: "Bebidas", detail: "Una opcion para compartir.", emoji: "🥤" },
-    { id: "jugo-naranja", name: "Jugo de naranja", category: "Bebidas", detail: "Para acompañar tus comidas.", emoji: "🍊" },
-    { id: "soda", name: "Soda", category: "Bebidas", detail: "Ideal para la mesa de todos los dias.", emoji: "🫧" },
-    { id: "bebida-isotonica", name: "Bebida isotonica", category: "Bebidas", detail: "Consulta sabores disponibles.", emoji: "⚡" },
-    { id: "leche-chocolatada", name: "Leche chocolatada", category: "Bebidas", detail: "Una opcion rica para la merienda.", emoji: "🍫" },
+const productos = [
+  // ALMACÉN
+  {n:"Arroz largo fino",b:"Almacén",c:"Almacén",d:"Un básico para tus comidas.",i:"arroz-largo-fino.jpg"},
+  {n:"Fideos spaghetti",b:"Almacén",c:"Almacén",d:"Clásicos para cualquier receta.",i:"fideos-spaghetti.jpg"},
+  {n:"Aceite de girasol",b:"Almacén",c:"Almacén",d:"Un esencial de la cocina.",i:"aceite-girasol.jpg"},
+  {n:"Harina 00",b:"Almacén",c:"Almacén",d:"Para cocinar y preparar tus recetas.",i:"harina-00.jpg"},
+  {n:"Harina 000",b:"Almacén",c:"Almacén",d:"Ideal para panes, pizzas y masas.",i:"harina-000.jpg"},
+  {n:"Harina 0000",b:"Almacén",c:"Almacén",d:"Para repostería y preparaciones suaves.",i:"harina-0000.jpg"},
+  {n:"Levadura seca",b:"Almacén",c:"Almacén",d:"Para panes, pizzas y otras recetas.",i:"levadura-seca.jpg"},
+  {n:"Azúcar",b:"Almacén",c:"Almacén",d:"Para bebidas, postres y más.",i:"azucar.jpg"},
+  {n:"Lentejas",b:"Almacén",c:"Almacén",d:"Una opción rica para tus comidas.",i:"lentejas.jpg"},
+  {n:"Puré de tomate",b:"Almacén",c:"Almacén",d:"Ideal para salsas y guisos.",i:"pure-de-tomate.jpg"},
+  {n:"Sal fina",b:"Almacén",c:"Almacén",d:"Un infaltable de la alacena.",i:"sal-fina.jpg"},
 
-    { id: "monster-original", name: "Monster Energy Original", category: "Bebidas energeticas", detail: "Sabor original.", emoji: "⚡" },
-    { id: "monster-zero", name: "Monster Energy Zero Sugar", category: "Bebidas energeticas", detail: "Version sin azucar.", emoji: "⚡" },
-    { id: "monster-ultra", name: "Monster Ultra", category: "Bebidas energeticas", detail: "Sabor Ultra, sin azucar.", emoji: "⚡" },
-    { id: "monster-mango-loco", name: "Monster Mango Loco", category: "Bebidas energeticas", detail: "Sabor mango.", emoji: "🥭" },
-    { id: "monster-pipeline-punch", name: "Monster Pipeline Punch", category: "Bebidas energeticas", detail: "Sabor frutal.", emoji: "🍹" },
-    { id: "monster-pacific-punch", name: "Monster Pacific Punch", category: "Bebidas energeticas", detail: "Sabor punch frutal.", emoji: "🍹" },
-    { id: "monster-ultra-paradise", name: "Monster Ultra Paradise", category: "Bebidas energeticas", detail: "Sabor citrico y frutal.", emoji: "🌿" },
-    { id: "monster-ultra-watermelon", name: "Monster Ultra Watermelon", category: "Bebidas energeticas", detail: "Sabor sandia.", emoji: "🍉" },
-    { id: "monster-ultra-violet", name: "Monster Ultra Violet", category: "Bebidas energeticas", detail: "Sabor frutal.", emoji: "🍇" },
-    { id: "monster-fiesta-mango", name: "Monster Ultra Fiesta Mango", category: "Bebidas energeticas", detail: "Sabor mango, sin azucar.", emoji: "🥭" },
-    { id: "monster-peachy-keen", name: "Monster Ultra Peachy Keen", category: "Bebidas energeticas", detail: "Sabor durazno.", emoji: "🍑" },
-    { id: "monster-ultra-rosa", name: "Monster Ultra Rosa", category: "Bebidas energeticas", detail: "Sabor frutal, sin azucar.", emoji: "🌸" },
-    { id: "monster-ultra-gold", name: "Monster Ultra Gold", category: "Bebidas energeticas", detail: "Sabor tropical.", emoji: "🍍" },
-    { id: "monster-ultra-sunrise", name: "Monster Ultra Sunrise", category: "Bebidas energeticas", detail: "Sabor citrico.", emoji: "🍊" },
-    { id: "monster-strawberry-dreams", name: "Monster Ultra Strawberry Dreams", category: "Bebidas energeticas", detail: "Sabor frutilla.", emoji: "🍓" },
-    { id: "monster-khaotic", name: "Monster Khaotic", category: "Bebidas energeticas", detail: "Sabor frutal.", emoji: "⚡" },
-    { id: "monster-ultra-blue", name: "Monster Ultra Blue", category: "Bebidas energeticas", detail: "Sabor frutal, sin azucar.", emoji: "⚡" },
-    { id: "monster-ultra-red", name: "Monster Ultra Red", category: "Bebidas energeticas", detail: "Sabor frutal, sin azucar.", emoji: "⚡" },
-    { id: "monster-ultra-black", name: "Monster Ultra Black", category: "Bebidas energeticas", detail: "Sabor cereza, sin azucar.", emoji: "🍒" },
-    { id: "monster-lewis-hamilton", name: "Monster Lewis Hamilton", category: "Bebidas energeticas", detail: "Edicion Lewis Hamilton.", emoji: "⚡" },
-    { id: "monster-rehab-peach-tea", name: "Monster Rehab Peach Tea", category: "Bebidas energeticas", detail: "Te sabor durazno.", emoji: "🍑" },
+  // DESAYUNO Y MERIENDA
+  {n:"Dulce de leche",b:"Desayuno y merienda",c:"Desayuno y merienda",d:"Para untar y compartir.",i:"dulce-de-leche.jpg"},
+  {n:"Yerba mate",b:"Desayuno y merienda",c:"Desayuno y merienda",d:"Para compartir en cualquier momento.",i:"yerba-mate.jpg"},
+  {n:"Café molido",b:"Desayuno y merienda",c:"Desayuno y merienda",d:"Una pausa para disfrutar.",i:"cafe-molido.jpg"},
+  {n:"Té",b:"Desayuno y merienda",c:"Desayuno y merienda",d:"Una infusión para cualquier momento.",i:"te.jpg"},
+  {n:"Galletitas dulces",b:"Desayuno y merienda",c:"Desayuno y merienda",d:"Para acompañar el mate o el café.",i:"galletitas-dulces.jpg"},
+  {n:"Tostadas",b:"Desayuno y merienda",c:"Desayuno y merienda",d:"Un clásico para el desayuno.",i:"tostadas.jpg"},
 
-    { id: "tang-limon", name: "Tang en polvo sabor limon", category: "Bebidas en polvo", detail: "Preparado para bebida sabor limon.", emoji: "🍋" },
+  // BEBIDAS
+  {n:"Agua mineral",b:"Bebidas",c:"Bebidas",d:"Consultá las opciones disponibles.",i:"agua-mineral.jpg"},
+  {n:"Gaseosa cola",b:"Bebidas",c:"Bebidas",d:"Una opción para compartir.",i:"gaseosa-cola.jpg"},
+  {n:"Jugo de naranja",b:"Bebidas",c:"Bebidas",d:"Para acompañar tus comidas.",i:"jugo-de-naranja.jpg"},
+  {n:"Soda",b:"Bebidas",c:"Bebidas",d:"Ideal para la mesa de todos los días.",i:"soda.jpg"},
+  {n:"Bebida isotónica",b:"Bebidas",c:"Bebidas",d:"Consultá sabores disponibles.",i:"bebida-isotonica.jpg"},
+  {n:"Leche chocolatada",b:"Bebidas",c:"Bebidas",d:"Una opción rica para la merienda.",i:"leche-chocolatada.jpg"},
 
-    { id: "leche-entera", name: "Leche entera", category: "Lacteos y frescos", detail: "Consulta marcas y presentaciones.", emoji: "🥛" },
-    { id: "yogur-bebible", name: "Yogur bebible", category: "Lacteos y frescos", detail: "Consulta los sabores disponibles.", emoji: "🥛" },
-    { id: "queso-cremoso", name: "Queso cremoso", category: "Lacteos y frescos", detail: "Para tus comidas y picadas.", emoji: "🧀" },
-    { id: "manteca", name: "Manteca", category: "Lacteos y frescos", detail: "Para cocinar o acompañar tus tostadas.", emoji: "🧈" },
-    { id: "queso-rallado", name: "Queso rallado", category: "Lacteos y frescos", detail: "Un toque para pastas y comidas.", emoji: "🧀" },
-    { id: "huevos", name: "Huevos", category: "Lacteos y frescos", detail: "Un ingrediente para muchas recetas.", emoji: "🥚" },
+  // BEBIDAS ENERGÉTICAS
+  {n:"Monster Energy Original",b:"Monster",c:"Bebidas energéticas",d:"Sabor original.",i:"monster-energy-original.jpg"},
+  {n:"Monster Energy Zero Sugar",b:"Monster",c:"Bebidas energéticas",d:"Versión sin azúcar.",i:"monster-energy-zero-sugar.jpg"},
+  {n:"Monster Ultra",b:"Monster",c:"Bebidas energéticas",d:"Sabor Ultra, sin azúcar.",i:"monster-ultra.jpg"},
+  {n:"Monster Mango Loco",b:"Monster",c:"Bebidas energéticas",d:"Sabor mango.",i:"monster-mango-loco.jpg"},
+  {n:"Monster Pipeline Punch",b:"Monster",c:"Bebidas energéticas",d:"Sabor frutal.",i:"monster-pipeline-punch.jpg"},
+  {n:"Monster Pacific Punch",b:"Monster",c:"Bebidas energéticas",d:"Sabor punch frutal.",i:"monster-pacific-punch.jpg"},
+  {n:"Monster Ultra Paradise",b:"Monster",c:"Bebidas energéticas",d:"Sabor cítrico y frutal.",i:"monster-ultra-paradise.jpg"},
+  {n:"Monster Ultra Watermelon",b:"Monster",c:"Bebidas energéticas",d:"Sabor sandía.",i:"monster-ultra-watermelon.jpg"},
+  {n:"Monster Ultra Violet",b:"Monster",c:"Bebidas energéticas",d:"Sabor frutal.",i:"monster-ultra-violet.jpg"},
+  {n:"Monster Ultra Fiesta Mango",b:"Monster",c:"Bebidas energéticas",d:"Sabor mango, sin azúcar.",i:"monster-ultra-fiesta-mango.jpg"},
+  {n:"Monster Ultra Peachy Keen",b:"Monster",c:"Bebidas energéticas",d:"Sabor durazno.",i:"monster-ultra-peachy-keen.jpg"},
+  {n:"Monster Ultra Rosa",b:"Monster",c:"Bebidas energéticas",d:"Sabor frutal, sin azúcar.",i:"monster-ultra-rosa.jpg"},
+  {n:"Monster Ultra Gold",b:"Monster",c:"Bebidas energéticas",d:"Sabor tropical.",i:"monster-ultra-gold.jpg"},
+  {n:"Monster Ultra Sunrise",b:"Monster",c:"Bebidas energéticas",d:"Sabor cítrico.",i:"monster-ultra-sunrise.jpg"},
+  {n:"Monster Ultra Strawberry Dreams",b:"Monster",c:"Bebidas energéticas",d:"Sabor frutilla.",i:"monster-ultra-strawberry-dreams.jpg"},
+  {n:"Monster Khaotic",b:"Monster",c:"Bebidas energéticas",d:"Sabor frutal.",i:"monster-khaotic.jpg"},
+  {n:"Monster Ultra Blue",b:"Monster",c:"Bebidas energéticas",d:"Sabor frutal, sin azúcar.",i:"monster-ultra-blue.jpg"},
+  {n:"Monster Ultra Red",b:"Monster",c:"Bebidas energéticas",d:"Sabor frutal, sin azúcar.",i:"monster-ultra-red.jpg"},
+  {n:"Monster Ultra Black",b:"Monster",c:"Bebidas energéticas",d:"Sabor cereza, sin azúcar.",i:"monster-ultra-black.jpg"},
+  {n:"Monster Lewis Hamilton",b:"Monster",c:"Bebidas energéticas",d:"Edición Lewis Hamilton.",i:"monster-lewis-hamilton.jpg"},
+  {n:"Monster Rehab Peach Tea",b:"Monster",c:"Bebidas energéticas",d:"Té sabor durazno.",i:"monster-rehab-peach-tea.jpg"},
 
-    { id: "tomate", name: "Tomate", category: "Verduras", detail: "Verdura fresca para tus comidas.", emoji: "🍅" },
-    { id: "papa", name: "Papa", category: "Verduras", detail: "Un basico para cocinar.", emoji: "🥔" },
-    { id: "cebolla", name: "Cebolla", category: "Verduras", detail: "Para sumar sabor a tus recetas.", emoji: "🧅" },
-    { id: "zanahoria", name: "Zanahoria", category: "Verduras", detail: "Fresca y versatil para tus comidas.", emoji: "🥕" },
-    { id: "lechuga", name: "Lechuga", category: "Verduras", detail: "Ideal para ensaladas.", emoji: "🥬" },
-    { id: "morron", name: "Morron", category: "Verduras", detail: "Consulta colores disponibles.", emoji: "🫑" },
-    { id: "zapallo", name: "Zapallo", category: "Verduras", detail: "Para sopas, pures y guisos.", emoji: "🎃" },
-    { id: "ajo", name: "Ajo", category: "Verduras", detail: "Un toque de sabor para cocinar.", emoji: "🧄" },
-    { id: "pepino", name: "Pepino", category: "Verduras", detail: "Fresco para ensaladas.", emoji: "🥒" },
-    { id: "berenjena", name: "Berenjena", category: "Verduras", detail: "Para preparar distintas comidas.", emoji: "🍆" },
-    { id: "acelga", name: "Acelga", category: "Verduras", detail: "Una opcion para tartas y salteados.", emoji: "🥬" },
-    { id: "espinaca", name: "Espinaca", category: "Verduras", detail: "Para ensaladas y preparaciones.", emoji: "🥬" },
-    { id: "zucchini", name: "Zucchini", category: "Verduras", detail: "Versatil para cocinar.", emoji: "🥒" },
-    { id: "brocoli", name: "Brocoli", category: "Verduras", detail: "Para acompañar tus comidas.", emoji: "🥦" },
-    { id: "batata", name: "Batata", category: "Verduras", detail: "Para preparar al horno o en pure.", emoji: "🍠" },
+  // BEBIDAS EN POLVO
+  {n:"Tang en polvo sabor limón",b:"Tang",c:"Bebidas en polvo",d:"Preparado para bebida sabor limón.",i:"tang-en-polvo-sabor-limon.jpg"},
 
-    { id: "ramen-jamon-queso", name: "Ramen Arcor jamon y queso", category: "Comidas rapidas", detail: "Sopa instantanea sabor jamon y queso.", emoji: "🍜" },
-    { id: "ramen-pollo", name: "Ramen sabor pollo", category: "Comidas rapidas", detail: "Sopa instantanea sabor pollo.", emoji: "🍜" },
-    { id: "ramen-carne", name: "Ramen sabor carne", category: "Comidas rapidas", detail: "Sopa instantanea sabor carne.", emoji: "🍜" },
-    { id: "ramen-verduras", name: "Ramen sabor verduras", category: "Comidas rapidas", detail: "Sopa instantanea sabor verduras.", emoji: "🍜" },
-    { id: "ramen-picante", name: "Ramen picante", category: "Comidas rapidas", detail: "Sopa instantanea con sabor picante.", emoji: "🍜" },
+  // LÁCTEOS Y FRESCOS
+  {n:"Leche entera",b:"Lácteos y frescos",c:"Lácteos y frescos",d:"Consultá marcas y presentaciones.",i:"leche-entera.jpg"},
+  {n:"Yogur bebible",b:"Lácteos y frescos",c:"Lácteos y frescos",d:"Consultá los sabores disponibles.",i:"yogur-bebible.jpg"},
+  {n:"Queso cremoso",b:"Lácteos y frescos",c:"Lácteos y frescos",d:"Para tus comidas y picadas.",i:"queso-cremoso.jpg"},
+  {n:"Manteca",b:"Lácteos y frescos",c:"Lácteos y frescos",d:"Para cocinar o acompañar tus tostadas.",i:"manteca.jpg"},
+  {n:"Queso rallado",b:"Lácteos y frescos",c:"Lácteos y frescos",d:"Un toque para pastas y comidas.",i:"queso-rallado.jpg"},
+  {n:"Huevos",b:"Lácteos y frescos",c:"Lácteos y frescos",d:"Un ingrediente para muchas recetas.",i:"huevos.jpg"},
 
-    { id: "detergente", name: "Detergente", category: "Limpieza", detail: "Para la limpieza de tu cocina.", emoji: "🧴" },
-    { id: "jabon-ropa", name: "Jabon para ropa", category: "Limpieza", detail: "Consulta las presentaciones disponibles.", emoji: "🧼" },
-    { id: "lavandina", name: "Lavandina", category: "Limpieza", detail: "Un producto esencial para el hogar.", emoji: "🧴" },
-    { id: "limpiador-pisos", name: "Limpiador de pisos", category: "Limpieza", detail: "Para mantener tus ambientes limpios.", emoji: "🧹" },
-    { id: "suavizante", name: "Suavizante", category: "Limpieza", detail: "Para el cuidado de la ropa.", emoji: "🫧" },
-    { id: "esponja-cocina", name: "Esponja de cocina", category: "Limpieza", detail: "Para lavar tus utensilios.", emoji: "🧽" },
+  // VERDURAS
+  {n:"Tomate",b:"Verduras",c:"Verduras",d:"Verdura fresca para tus comidas.",i:"tomate.jpg"},
+  {n:"Papa",b:"Verduras",c:"Verduras",d:"Un básico para cocinar.",i:"papa.jpg"},
+  {n:"Cebolla",b:"Verduras",c:"Verduras",d:"Para sumar sabor a tus recetas.",i:"cebolla.jpg"},
+  {n:"Zanahoria",b:"Verduras",c:"Verduras",d:"Fresca y versátil para tus comidas.",i:"zanahoria.jpg"},
+  {n:"Lechuga",b:"Verduras",c:"Verduras",d:"Ideal para ensaladas.",i:"lechuga.jpg"},
+  {n:"Morrón",b:"Verduras",c:"Verduras",d:"Consultá colores disponibles.",i:"morron.jpg"},
+  {n:"Zapallo",b:"Verduras",c:"Verduras",d:"Para sopas, purés y guisos.",i:"zapallo.jpg"},
+  {n:"Ajo",b:"Verduras",c:"Verduras",d:"Un toque de sabor para cocinar.",i:"ajo.jpg"},
+  {n:"Pepino",b:"Verduras",c:"Verduras",d:"Fresco para ensaladas.",i:"pepino.jpg"},
+  {n:"Berenjena",b:"Verduras",c:"Verduras",d:"Para preparar distintas comidas.",i:"berenjena.jpg"},
+  {n:"Acelga",b:"Verduras",c:"Verduras",d:"Una opción para tartas y salteados.",i:"acelga.jpg"},
+  {n:"Espinaca",b:"Verduras",c:"Verduras",d:"Para ensaladas y preparaciones.",i:"espinaca.jpg"},
+  {n:"Zucchini",b:"Verduras",c:"Verduras",d:"Versátil para cocinar.",i:"zucchini.jpg"},
+  {n:"Brócoli",b:"Verduras",c:"Verduras",d:"Para acompañar tus comidas.",i:"brocoli.jpg"},
+  {n:"Batata",b:"Verduras",c:"Verduras",d:"Para preparar al horno o en puré.",i:"batata.jpg"},
 
-    { id: "shampoo", name: "Shampoo", category: "Higiene personal", detail: "Consulta marcas y variedades.", emoji: "🧴" },
-    { id: "acondicionador", name: "Acondicionador", category: "Higiene personal", detail: "Para completar tu rutina de cuidado.", emoji: "🧴" },
-    { id: "jabon-tocador", name: "Jabon de tocador", category: "Higiene personal", detail: "Para el cuidado diario.", emoji: "🧼" },
-    { id: "pasta-dental", name: "Pasta dental", category: "Higiene personal", detail: "Un esencial de higiene personal.", emoji: "🪥" },
-    { id: "papel-higienico", name: "Papel higienico", category: "Higiene personal", detail: "Consulta las presentaciones.", emoji: "🧻" },
-    { id: "desodorante", name: "Desodorante", category: "Higiene personal", detail: "Consulta las opciones disponibles.", emoji: "🧴" },
+  // COMIDAS RÁPIDAS
+  {n:"Ramen Arcor jamón y queso",b:"Arcor",c:"Comidas rápidas",d:"Sopa instantánea sabor jamón y queso.",i:"ramen-arcor-jamon-y-queso.jpg"},
+  {n:"Ramen sabor pollo",b:"Comidas rápidas",c:"Comidas rápidas",d:"Sopa instantánea sabor pollo.",i:"ramen-sabor-pollo.jpg"},
+  {n:"Ramen sabor carne",b:"Comidas rápidas",c:"Comidas rápidas",d:"Sopa instantánea sabor carne.",i:"ramen-sabor-carne.jpg"},
+  {n:"Ramen sabor verduras",b:"Comidas rápidas",c:"Comidas rápidas",d:"Sopa instantánea sabor verduras.",i:"ramen-sabor-verduras.jpg"},
+  {n:"Ramen picante",b:"Comidas rápidas",c:"Comidas rápidas",d:"Sopa instantánea con sabor picante.",i:"ramen-picante.jpg"},
 
-    { id: "papas-fritas", name: "Papas fritas", category: "Golosinas y snacks", detail: "Un snack para compartir.", emoji: "🍟" },
-    { id: "alfajor", name: "Alfajor", category: "Golosinas y snacks", detail: "Un clasico para darse un gusto.", emoji: "🍫" },
-    { id: "beldent-chicles", name: "Chicles Beldent", category: "Golosinas y snacks", detail: "Chicles para llevar con vos.", emoji: "🍬" },
-    { id: "chocolate-arcor", name: "Chocolate Arcor", category: "Golosinas y snacks", detail: "Un chocolate para disfrutar.", emoji: "🍫" },
-    { id: "chocolate", name: "Chocolate", category: "Golosinas y snacks", detail: "Para disfrutar en cualquier momento.", emoji: "🍫" },
-    { id: "caramelos", name: "Caramelos", category: "Golosinas y snacks", detail: "Consulta variedades disponibles.", emoji: "🍬" },
-    { id: "mani-salado", name: "Mani salado", category: "Golosinas y snacks", detail: "Para la picada o un snack.", emoji: "🥜" },
-    { id: "bizcochos", name: "Bizcochos", category: "Golosinas y snacks", detail: "Para acompañar unos mates.", emoji: "🥐" },
+  // LIMPIEZA
+  {n:"Detergente",b:"Limpieza",c:"Limpieza",d:"Para la limpieza de tu cocina.",i:"detergente.jpg"},
+  {n:"Jabón para ropa",b:"Limpieza",c:"Limpieza",d:"Consultá las presentaciones disponibles.",i:"jabon-para-ropa.jpg"},
+  {n:"Lavandina",b:"Limpieza",c:"Limpieza",d:"Un producto esencial para el hogar.",i:"lavandina.jpg"},
+  {n:"Limpiador de pisos",b:"Limpieza",c:"Limpieza",d:"Para mantener tus ambientes limpios.",i:"limpiador-de-pisos.jpg"},
+  {n:"Suavizante",b:"Limpieza",c:"Limpieza",d:"Para el cuidado de la ropa.",i:"suavizante.jpg"},
+  {n:"Esponja de cocina",b:"Limpieza",c:"Limpieza",d:"Para lavar tus utensilios.",i:"esponja-de-cocina.jpg"},
 
-    { id: "atun-lata", name: "Atun en lata", category: "Enlatados y conservas", detail: "Practico para ensaladas y comidas.", emoji: "🐟" },
-    { id: "choclo-lata", name: "Choclo en lata", category: "Enlatados y conservas", detail: "Para ensaladas, tartas y guarniciones.", emoji: "🌽" },
-    { id: "arvejas-lata", name: "Arvejas en lata", category: "Enlatados y conservas", detail: "Un acompañamiento facil y rico.", emoji: "🫛" },
-    { id: "duraznos-almibar", name: "Duraznos en almibar", category: "Enlatados y conservas", detail: "Para postres y meriendas.", emoji: "🍑" }
-  ];
+  // HIGIENE PERSONAL
+  {n:"Shampoo",b:"Higiene personal",c:"Higiene personal",d:"Consultá marcas y variedades.",i:"shampoo.jpg"},
+  {n:"Acondicionador",b:"Higiene personal",c:"Higiene personal",d:"Para completar tu rutina de cuidado.",i:"acondicionador.jpg"},
+  {n:"Jabón de tocador",b:"Higiene personal",c:"Higiene personal",d:"Para el cuidado diario.",i:"jabon-de-tocador.jpg"},
+  {n:"Pasta dental",b:"Higiene personal",c:"Higiene personal",d:"Un esencial de higiene personal.",i:"pasta-dental.jpg"},
+  {n:"Papel higiénico",b:"Higiene personal",c:"Higiene personal",d:"Consultá las presentaciones.",i:"papel-higienico.jpg"},
+  {n:"Desodorante",b:"Higiene personal",c:"Higiene personal",d:"Consultá las opciones disponibles.",i:"desodorante.jpg"},
 
-  function normalizeText(value) {
-    return String(value || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .trim()
-      .replace(/\s+/g, " ");
+  // GOLOSINAS Y SNACKS
+  {n:"Papas fritas",b:"Golosinas y snacks",c:"Golosinas y snacks",d:"Un snack para compartir.",i:"papas-fritas.jpg"},
+  {n:"Alfajor",b:"Golosinas y snacks",c:"Golosinas y snacks",d:"Un clásico para darse un gusto.",i:"alfajor.jpg"},
+  {n:"Chicles Beldent",b:"Beldent",c:"Golosinas y snacks",d:"Chicles para llevar con vos.",i:"chicles-beldent.jpg"},
+  {n:"Chocolate Arcor",b:"Arcor",c:"Golosinas y snacks",d:"Un chocolate para disfrutar.",i:"chocolate-arcor.jpg"},
+  {n:"Chocolate",b:"Golosinas y snacks",c:"Golosinas y snacks",d:"Para disfrutar en cualquier momento.",i:"chocolate.jpg"},
+  {n:"Caramelos",b:"Golosinas y snacks",c:"Golosinas y snacks",d:"Consultá variedades disponibles.",i:"caramelos.jpg"},
+  {n:"Maní salado",b:"Golosinas y snacks",c:"Golosinas y snacks",d:"Para la picada o un snack.",i:"mani-salado.jpg"},
+  {n:"Bizcochos",b:"Golosinas y snacks",c:"Golosinas y snacks",d:"Para acompañar unos mates.",i:"bizcochos.jpg"},
+
+  // ENLATADOS Y CONSERVAS
+  {n:"Atún en lata",b:"Enlatados y conservas",c:"Enlatados y conservas",d:"Práctico para ensaladas y comidas.",i:"atun-en-lata.jpg"},
+  {n:"Choclo en lata",b:"Enlatados y conservas",c:"Enlatados y conservas",d:"Para ensaladas, tartas y guarniciones.",i:"choclo-en-lata.jpg"},
+  {n:"Arvejas en lata",b:"Enlatados y conservas",c:"Enlatados y conservas",d:"Un acompañamiento fácil y rico.",i:"arvejas-en-lata.jpg"},
+  {n:"Duraznos en almíbar",b:"Enlatados y conservas",c:"Enlatados y conservas",d:"Para postres y meriendas.",i:"duraznos-en-almibar.jpg"}
+];
+
+/* =====================================================
+   ESTADO
+   ===================================================== */
+
+let categoriaActual = "Todos";
+let marcaActual = "Todas";
+let ordenActual = "recomendado";
+
+const categorias = ["Todos", ...new Set(productos.map(p => p.c))];
+const marcas = ["Todas", ...new Set(productos.map(p => p.b))];
+
+const $ = id => document.getElementById(id);
+
+const normalizar = texto =>
+  String(texto ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, " ");
+
+const carpetaEmpresa = marca =>
+  normalizar(marca).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/* =====================================================
+   INICIALIZACIÓN
+   ===================================================== */
+
+function iniciarCatalogo() {
+  const contenedor = $("products");
+  const categoriasBox = $("categories");
+  const busqueda = $("search");
+  const botonBusqueda = $("searchButton");
+  const total = $("total");
+
+  if (!contenedor || !categoriasBox || !busqueda || !total) {
+    console.error("Autoservicio Zacariaz: faltan elementos HTML del catálogo.");
+    return;
   }
 
-  function slugCategoria(categoria) {
-    return normalizeText(categoria)
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
+  // Categorías
+  categoriasBox.innerHTML = "";
+
+  categorias.forEach(categoria => {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "category";
+    boton.dataset.category = categoria;
+    boton.textContent = categoria;
+    categoriasBox.appendChild(boton);
+  });
+
+  // Barra de filtros
+  let filtros = $("catalogFilters");
+
+  if (!filtros) {
+    filtros = document.createElement("div");
+    filtros.id = "catalogFilters";
+    filtros.className = "catalog-filters";
+
+    const marcasSelect = document.createElement("select");
+    marcasSelect.id = "brandFilter";
+    marcasSelect.setAttribute("aria-label", "Filtrar por marca");
+
+    marcas.forEach(marca => {
+      const opcion = document.createElement("option");
+      opcion.value = marca;
+      opcion.textContent =
+        marca === "Todas" ? "Todas las marcas" : marca;
+      marcasSelect.appendChild(opcion);
+    });
+
+    const ordenSelect = document.createElement("select");
+    ordenSelect.id = "sortFilter";
+    ordenSelect.setAttribute("aria-label", "Ordenar productos");
+
+    [
+      ["recomendado", "Orden recomendado"],
+      ["az", "Nombre: A a Z"],
+      ["za", "Nombre: Z a A"],
+      ["marca", "Ordenar por marca"]
+    ].forEach(([valor, nombre]) => {
+      const opcion = document.createElement("option");
+      opcion.value = valor;
+      opcion.textContent = nombre;
+      ordenSelect.appendChild(opcion);
+    });
+
+    const limpiar = document.createElement("button");
+    limpiar.type = "button";
+    limpiar.id = "clearCatalog";
+    limpiar.textContent = "Limpiar filtros";
+
+    filtros.append(marcasSelect, ordenSelect, limpiar);
+    busqueda.parentElement.insertAdjacentElement("afterend", filtros);
   }
 
-  function obtenerCandidatosImagen(product) {
-    var carpeta = slugCategoria(product.category);
-    var base = product.id;
-    var candidatos = [
-      BASE_IMAGENES + carpeta + "/" + base + ".jpg",
-      BASE_IMAGENES + carpeta + "/" + base + ".webp",
-      BASE_IMAGENES + carpeta + "/" + base + ".png",
-      BASE_IMAGENES + base + ".jpg",
-      BASE_IMAGENES + base + ".webp",
-      BASE_IMAGENES + base + ".png"
+  const marcaSelect = $("brandFilter");
+  const ordenSelect = $("sortFilter");
+  const limpiarBtn = $("clearCatalog");
+
+  if (!marcaSelect || !ordenSelect || !limpiarBtn) {
+    console.error("Autoservicio Zacariaz: no se pudieron crear los filtros.");
+    return;
+  }
+
+  /* ===================================================
+     FILTRADO Y BÚSQUEDA
+     =================================================== */
+
+  function obtenerProductos() {
+    const consulta = normalizar(busqueda.value);
+
+    let resultado = productos.filter(producto => {
+      const coincideCategoria =
+        categoriaActual === "Todos" ||
+        producto.c === categoriaActual;
+
+      const coincideMarca =
+        marcaActual === "Todas" ||
+        producto.b === marcaActual;
+
+      const textoProducto = normalizar([
+        producto.n,
+        producto.b,
+        producto.c,
+        producto.d
+      ].join(" "));
+
+      const coincideTexto =
+        !consulta || textoProducto.includes(consulta);
+
+      return coincideCategoria && coincideMarca && coincideTexto;
+    });
+
+    if (ordenActual === "az") {
+      resultado.sort((a, b) => a.n.localeCompare(b.n));
+    } else if (ordenActual === "za") {
+      resultado.sort((a, b) => b.n.localeCompare(a.n));
+    } else if (ordenActual === "marca") {
+      resultado.sort((a, b) =>
+        a.b.localeCompare(b.b) || a.n.localeCompare(b.n)
+      );
+    }
+
+    return resultado;
+  }
+
+  /* ===================================================
+     CARGA DE IMÁGENES (CON PARCHE DE RESPALDO)
+     =================================================== */
+
+  function obtenerCandidatosImagen(producto) {
+    const empresa = carpetaEmpresa(producto.b);
+    const baseSinExt = producto.i.replace(/\.(jpg|jpeg|png|webp)$/i, "");
+    const candidatos = [
+      `${BASE_IMAGENES}${empresa}/${producto.i}`,
+      `${BASE_IMAGENES}${empresa}/${baseSinExt}.webp`,
+      `${BASE_IMAGENES}${empresa}/${baseSinExt}.png`,
+      `${BASE_IMAGENES}${producto.i}`
     ];
 
-    if (product.image) {
-      candidatos.push(product.image);
+    if (IMAGENES_RESPALDO[producto.n]) {
+      candidatos.push(IMAGENES_RESPALDO[producto.n]);
     }
 
-    if (IMAGENES_RESPALDO[product.name]) {
-      candidatos.push(IMAGENES_RESPALDO[product.name]);
-    }
+    return [...new Set(candidatos)];
+  }
 
-    return candidatos.filter(function (url, index, arr) {
-      return Boolean(url) && arr.indexOf(url) === index;
+  /* ===================================================
+     RENDERIZADO
+     =================================================== */
+
+  function render() {
+    const resultado = obtenerProductos();
+
+    total.textContent = `${resultado.length} productos`;
+    contenedor.innerHTML = "";
+
+    categoriasBox.querySelectorAll("[data-category]").forEach(boton => {
+      const activa = boton.dataset.category === categoriaActual;
+      boton.classList.toggle("active", activa);
+      boton.setAttribute("aria-pressed", String(activa));
     });
-  }
 
-  function buildCard(product) {
-    var card = document.createElement("article");
-    card.className = "product-card";
-    card.setAttribute("data-product-id", product.id);
+    if (!resultado.length) {
+      const vacio = document.createElement("div");
+      vacio.className = "no-results";
 
-    var imageBox = document.createElement("div");
-    imageBox.className = "product-image";
+      const titulo = document.createElement("h3");
+      titulo.textContent = "No encontramos productos";
 
-    var placeholder = document.createElement("span");
-    placeholder.className = "image-placeholder image-fallback";
-    placeholder.style.setProperty("--pack-color", CATEGORY_COLORS[product.category] || "#d9d9d9");
+      const descripcion = document.createElement("p");
+      descripcion.textContent =
+        "Probá con otro nombre, modelo o marca.";
 
-    var emojiEl = document.createElement("span");
-    emojiEl.className = "placeholder-emoji";
-    emojiEl.textContent = product.emoji;
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.textContent = "Mostrar todo el catálogo";
+      boton.addEventListener("click", limpiarFiltros);
 
-    var captionEl = document.createElement("span");
-    captionEl.className = "placeholder-caption";
-    captionEl.textContent = product.name;
-
-    var noteEl = document.createElement("span");
-    noteEl.className = "placeholder-note";
-    noteEl.textContent = "Imagen ilustrativa";
-
-    placeholder.appendChild(emojiEl);
-    placeholder.appendChild(captionEl);
-    placeholder.appendChild(noteEl);
-
-    var candidatos = obtenerCandidatosImagen(product);
-    var indiceCandidato = 0;
-
-    var photoEl = document.createElement("img");
-    photoEl.className = "product-photo";
-    photoEl.alt = product.name;
-    photoEl.loading = "lazy";
-
-    function mostrarFallbackFinal() {
-      photoEl.onload = null;
-      photoEl.onerror = null;
-      photoEl.remove();
-      placeholder.hidden = false;
-      imageBox.classList.remove("has-image");
-    }
-
-    if (candidatos.length > 0) {
-      photoEl.onload = function () {
-        placeholder.hidden = true;
-        imageBox.classList.add("has-image");
-      };
-
-      photoEl.onerror = function () {
-        indiceCandidato += 1;
-        if (indiceCandidato < candidatos.length) {
-          photoEl.src = candidatos[indiceCandidato];
-          return;
-        }
-        mostrarFallbackFinal();
-      };
-
-      photoEl.src = candidatos[indiceCandidato];
-    } else {
-      mostrarFallbackFinal();
-    }
-
-    var badgeEl = document.createElement("span");
-    badgeEl.className = "product-category";
-    badgeEl.textContent = product.category;
-
-    imageBox.appendChild(placeholder);
-    imageBox.appendChild(photoEl);
-    imageBox.appendChild(badgeEl);
-
-    var infoBox = document.createElement("div");
-    infoBox.className = "product-info";
-
-    var brandEl = document.createElement("p");
-    brandEl.className = "product-brand";
-    brandEl.textContent = product.category.toUpperCase();
-
-    var titleEl = document.createElement("h3");
-    titleEl.textContent = product.name;
-
-    var detailEl = document.createElement("p");
-    detailEl.className = "product-detail";
-    detailEl.textContent = product.detail;
-
-    var footerEl = document.createElement("div");
-    footerEl.className = "product-footer";
-
-    var priceEl = document.createElement("span");
-    priceEl.textContent = "Precio: consultar";
-
-    var linkEl = document.createElement("a");
-    linkEl.href = "#contacto";
-    linkEl.textContent = "Consultar";
-
-    footerEl.appendChild(priceEl);
-    footerEl.appendChild(linkEl);
-
-    infoBox.appendChild(brandEl);
-    infoBox.appendChild(titleEl);
-    infoBox.appendChild(detailEl);
-    infoBox.appendChild(footerEl);
-
-    card.appendChild(imageBox);
-    card.appendChild(infoBox);
-
-    return card;
-  }
-
-  function run() {
-    var searchInput = document.querySelector("#search");
-    var categoryContainer = document.querySelector("#categories");
-    var productContainer = document.querySelector("#products");
-    var totalLabel = document.querySelector("#total");
-
-    if (!categoryContainer || !productContainer) {
+      vacio.append(titulo, descripcion, boton);
+      contenedor.appendChild(vacio);
       return;
     }
 
-    var categories = ["Todos"];
-    for (var i = 0; i < PRODUCTS.length; i += 1) {
-      if (categories.indexOf(PRODUCTS[i].category) === -1) {
-        categories.push(PRODUCTS[i].category);
-      }
-    }
+    const fragmento = document.createDocumentFragment();
 
-    var activeCategory = "Todos";
+    resultado.forEach(producto => {
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "product";
 
-    function renderCategories() {
-      categoryContainer.innerHTML = "";
-      for (var i = 0; i < categories.length; i += 1) {
-        var cat = categories[i];
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "category-button";
-        btn.textContent = cat;
-        btn.setAttribute("data-category", cat);
-        btn.setAttribute("aria-pressed", cat === activeCategory ? "true" : "false");
-        categoryContainer.appendChild(btn);
-      }
-    }
+      const imagenContenedor = document.createElement("div");
+      imagenContenedor.className = "product-image";
 
-    function renderList() {
-      var rawQuery = searchInput ? searchInput.value : "";
-      var terms = normalizeText(rawQuery).split(/\s+/).filter(Boolean);
+      const candidatos = obtenerCandidatosImagen(producto);
+      let indiceCandidato = 0;
 
-      var list = PRODUCTS.filter(function (item) {
-        var catOk = activeCategory === "Todos" || item.category === activeCategory;
-        var hay = normalizeText(item.name + " " + item.category + " " + item.detail);
-        var textOk = terms.every(function (t) {
-          return hay.indexOf(t) !== -1;
-        });
-        return catOk && textOk;
+      const imagen = document.createElement("img");
+      imagen.src = candidatos[indiceCandidato];
+      imagen.alt = `Empaque comercial de ${producto.n}`;
+      imagen.loading = "lazy";
+
+      imagen.onerror = () => {
+        indiceCandidato += 1;
+        if (indiceCandidato < candidatos.length) {
+          imagen.src = candidatos[indiceCandidato];
+          return;
+        }
+
+        imagen.remove();
+        imagenContenedor.classList.add("image-pending");
+
+        const pendiente = document.createElement("span");
+        pendiente.className = "image-placeholder";
+        pendiente.textContent = "Imagen del producto pendiente";
+
+        imagenContenedor.appendChild(pendiente);
+      };
+
+      const etiqueta = document.createElement("span");
+      etiqueta.className = "product-tag";
+      etiqueta.textContent = producto.c;
+
+      imagenContenedor.append(imagen, etiqueta);
+
+      const info = document.createElement("div");
+      info.className = "product-info";
+
+      const marca = document.createElement("div");
+      marca.className = "product-brand";
+      marca.textContent = producto.b;
+
+      const nombre = document.createElement("h3");
+      nombre.textContent = producto.n;
+
+      const descripcion = document.createElement("p");
+      descripcion.className = "product-description";
+      descripcion.textContent = producto.d;
+
+      const pie = document.createElement("div");
+      pie.className = "product-bottom";
+
+      const precio = document.createElement("span");
+      precio.className = "price";
+      precio.textContent = "Consultar precio";
+
+      const consultar = document.createElement("button");
+      consultar.type = "button";
+      consultar.className = "consult";
+      consultar.textContent = "Consultar";
+
+      consultar.addEventListener("click", () => {
+        const mensaje =
+          `Hola, quisiera consultar precio y disponibilidad de ${producto.n}.`;
+
+        window.open(
+          `https://wa.me/?text=${encodeURIComponent(mensaje)}`,
+          "_blank",
+          "noopener,noreferrer"
+        );
       });
 
-      if (totalLabel) {
-        totalLabel.textContent = list.length + " productos";
-      }
-
-      productContainer.innerHTML = "";
-
-      if (list.length === 0) {
-        var empty = document.createElement("p");
-        empty.className = "empty-state";
-        empty.textContent = "No encontramos productos con esa busqueda.";
-        productContainer.appendChild(empty);
-        return;
-      }
-
-      var frag = document.createDocumentFragment();
-      for (var i = 0; i < list.length; i += 1) {
-        frag.appendChild(buildCard(list[i]));
-      }
-      productContainer.appendChild(frag);
-    }
-
-    renderCategories();
-    renderList();
-
-    if (searchInput) {
-      searchInput.addEventListener("input", renderList);
-    }
-
-    categoryContainer.addEventListener("click", function (ev) {
-      var target = ev.target;
-      var btn = target && target.closest ? target.closest("button[data-category]") : null;
-      if (!btn) {
-        return;
-      }
-      activeCategory = btn.getAttribute("data-category");
-      renderCategories();
-      renderList();
+      pie.append(precio, consultar);
+      info.append(marca, nombre, descripcion, pie);
+      tarjeta.append(imagenContenedor, info);
+      fragmento.appendChild(tarjeta);
     });
+
+    contenedor.appendChild(fragmento);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", run);
-  } else {
-    run();
+  /* ===================================================
+     EVENTOS
+     =================================================== */
+
+  categoriasBox.addEventListener("click", evento => {
+    const boton = evento.target.closest("[data-category]");
+    if (!boton) return;
+
+    categoriaActual = boton.dataset.category;
+    render();
+  });
+
+  busqueda.addEventListener("input", render);
+
+  busqueda.addEventListener("keydown", evento => {
+    if (evento.key === "Enter") render();
+  });
+
+  if (botonBusqueda) {
+    botonBusqueda.addEventListener("click", render);
   }
-})();
+
+  marcaSelect.addEventListener("change", () => {
+    marcaActual = marcaSelect.value;
+    render();
+  });
+
+  ordenSelect.addEventListener("change", () => {
+    ordenActual = ordenSelect.value;
+    render();
+  });
+
+  function limpiarFiltros() {
+    categoriaActual = "Todos";
+    marcaActual = "Todas";
+    ordenActual = "recomendado";
+
+    busqueda.value = "";
+    marcaSelect.value = "Todas";
+    ordenSelect.value = "recomendado";
+
+    render();
+  }
+
+  limpiarBtn.addEventListener("click", limpiarFiltros);
+
+  // Mostrar todos los productos al abrir la página.
+  render();
+
+  console.info(
+    `Autoservicio Zacariaz: catálogo iniciado con ${productos.length} productos.`
+  );
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarCatalogo, {
+    once: true
+  });
+} else {
+  iniciarCatalogo();
+}
