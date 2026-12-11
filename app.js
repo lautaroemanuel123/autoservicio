@@ -19,13 +19,15 @@
   var BASE_IMAGENES = "img/";
 
   /*
-    Respaldo con URLs reales obtenidas en búsqueda web para productos
-    del catálogo. Las rutas locales tienen prioridad primero; si no
-    existen, se usa la URL de respaldo y, si todo falla, el placeholder.
+    Respaldo con URLs directas por nombre exacto del producto.
+    Primero se prueban las rutas locales y luego la URL de respaldo;
+    si ninguna carga, se muestra el placeholder con el emoji de la tarjeta.
   */
   var IMAGENES_RESPALDO = {
-    "Arroz largo fino":
-      "https://images.openfoodfacts.org/images/products/779/172/003/3074/front_es.3.400.jpg"
+    // Ejemplos:
+    // "Arroz largo fino": "https://...",
+    // "Yerba mate": "https://...",
+    // "Detergente": "https://..."
   };
 
   var PRODUCTS = [
