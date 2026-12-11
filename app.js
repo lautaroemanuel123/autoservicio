@@ -12,7 +12,10 @@ const BASE_IMAGENES = "img/";
   No se utilizan imágenes generadas ni se inventan fotografías.
 */
 
-const IMAGENES_RESPALDO = {};
+const IMAGENES_RESPALDO = {
+  "Arroz largo fino":
+    "https://images.openfoodfacts.org/images/products/779/487/000/1344/front_es.3.400.jpg"
+};
 
 /* =====================================================
    PRODUCTOS
@@ -179,7 +182,6 @@ function iniciarCatalogo() {
     return;
   }
 
-  // Categorías
   categoriasBox.innerHTML = "";
 
   categorias.forEach(categoria => {
@@ -191,7 +193,6 @@ function iniciarCatalogo() {
     categoriasBox.appendChild(boton);
   });
 
-  // Barra de filtros
   let filtros = $("catalogFilters");
 
   if (!filtros) {
