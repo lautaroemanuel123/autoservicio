@@ -245,10 +245,6 @@ function iniciarCatalogo() {
     return;
   }
 
-  /* ===================================================
-     FILTRADO Y BÚSQUEDA
-     =================================================== */
-
   function obtenerProductos() {
     const consulta = normalizar(busqueda.value);
 
@@ -287,10 +283,6 @@ function iniciarCatalogo() {
     return resultado;
   }
 
-  /* ===================================================
-     CARGA DE IMÁGENES (CON PARCHE DE RESPALDO)
-     =================================================== */
-
   function obtenerCandidatosImagen(producto) {
     const empresa = carpetaEmpresa(producto.b);
     const baseSinExt = producto.i.replace(/\.(jpg|jpeg|png|webp)$/i, "");
@@ -307,10 +299,6 @@ function iniciarCatalogo() {
 
     return [...new Set(candidatos)];
   }
-
-  /* ===================================================
-     RENDERIZADO
-     =================================================== */
 
   function render() {
     const resultado = obtenerProductos();
@@ -431,10 +419,6 @@ function iniciarCatalogo() {
     contenedor.appendChild(fragmento);
   }
 
-  /* ===================================================
-     EVENTOS
-     =================================================== */
-
   categoriasBox.addEventListener("click", evento => {
     const boton = evento.target.closest("[data-category]");
     if (!boton) return;
@@ -477,7 +461,6 @@ function iniciarCatalogo() {
 
   limpiarBtn.addEventListener("click", limpiarFiltros);
 
-  // Mostrar todos los productos al abrir la página.
   render();
 
   console.info(
