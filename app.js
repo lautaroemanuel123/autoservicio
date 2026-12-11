@@ -16,8 +16,19 @@
     "Enlatados y conservas": "#91a84e"
   };
 
-  var IMAGE_BASE_PATH = "img/";
-  var IMAGE_EXTENSION = ".jpg";
+  var BASE_IMAGENES = "img/";
+
+  /*
+    Respaldo con URLs directas por nombre exacto del producto.
+    Primero se prueban las rutas locales y luego la URL de respaldo;
+    si ninguna carga, se muestra el placeholder con el emoji de la tarjeta.
+  */
+  var IMAGENES_RESPALDO = {
+    // Ejemplos:
+    // "Arroz largo fino": "https://...",
+    // "Yerba mate": "https://...",
+    // "Detergente": "https://..."
+  };
 
   var PRODUCTS = [
     { id: "arroz-largo-fino", name: "Arroz largo fino", category: "Almacen", detail: "Un basico para tus comidas.", emoji: "🍚" },
@@ -128,18 +139,44 @@
     { id: "duraznos-almibar", name: "Duraznos en almibar", category: "Enlatados y conservas", detail: "Para postres y meriendas.", emoji: "🍑" }
   ];
 
-  function getProductImageSrc(product) {
-    if (product.image) {
-      return product.image;
-    }
-    return IMAGE_BASE_PATH + product.id + IMAGE_EXTENSION;
-  }
-
   function normalizeText(value) {
     return String(value || "")
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim()
+      .replace(/\s+/g, " ");
+  }
+
+  function slugCategoria(categoria) {
+    return normalizeText(categoria)
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function obtenerCandidatosImagen(product) {
+    var carpeta = slugCategoria(product.category);
+    var base = product.id;
+    var candidatos = [
+      BASE_IMAGENES + carpeta + "/" + base + ".jpg",
+      BASE_IMAGENES + carpeta + "/" + base + ".webp",
+      BASE_IMAGENES + carpeta + "/" + base + ".png",
+      BASE_IMAGENES + base + ".jpg",
+      BASE_IMAGENES + base + ".webp",
+      BASE_IMAGENES + base + ".png"
+    ];
+
+    if (product.image) {
+      candidatos.push(product.image);
+    }
+
+    if (IMAGENES_RESPALDO[product.name]) {
+      candidatos.push(IMAGENES_RESPALDO[product.name]);
+    }
+
+    return candidatos.filter(function (url, index, arr) {
+      return Boolean(url) && arr.indexOf(url) === index;
+    });
   }
 
   function buildCard(product) {
@@ -170,24 +207,41 @@
     placeholder.appendChild(captionEl);
     placeholder.appendChild(noteEl);
 
+    var candidatos = obtenerCandidatosImagen(product);
+    var indiceCandidato = 0;
+
     var photoEl = document.createElement("img");
     photoEl.className = "product-photo";
     photoEl.alt = product.name;
     photoEl.loading = "lazy";
 
-    photoEl.onload = function () {
-      placeholder.hidden = true;
-      imageBox.classList.add("has-image");
-    };
-
-    photoEl.onerror = function () {
+    function mostrarFallbackFinal() {
+      photoEl.onload = null;
       photoEl.onerror = null;
       photoEl.remove();
       placeholder.hidden = false;
       imageBox.classList.remove("has-image");
-    };
+    }
 
-    photoEl.src = getProductImageSrc(product);
+    if (candidatos.length > 0) {
+      photoEl.onload = function () {
+        placeholder.hidden = true;
+        imageBox.classList.add("has-image");
+      };
+
+      photoEl.onerror = function () {
+        indiceCandidato += 1;
+        if (indiceCandidato < candidatos.length) {
+          photoEl.src = candidatos[indiceCandidato];
+          return;
+        }
+        mostrarFallbackFinal();
+      };
+
+      photoEl.src = candidatos[indiceCandidato];
+    } else {
+      mostrarFallbackFinal();
+    }
 
     var badgeEl = document.createElement("span");
     badgeEl.className = "product-category";
