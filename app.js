@@ -142,7 +142,14 @@
       .replace(/[\u0300-\u036f]/g, "");
   }
 
-  function buildPlaceholder(product) {
+  function buildCard(product) {
+    var card = document.createElement("article");
+    card.className = "product-card";
+    card.setAttribute("data-product-id", product.id);
+
+    var imageBox = document.createElement("div");
+    imageBox.className = "product-image";
+
     var placeholder = document.createElement("span");
     placeholder.className = "image-placeholder image-fallback";
     placeholder.style.setProperty("--pack-color", CATEGORY_COLORS[product.category] || "#d9d9d9");
@@ -163,46 +170,31 @@
     placeholder.appendChild(captionEl);
     placeholder.appendChild(noteEl);
 
-    return placeholder;
-  }
+    var photoEl = document.createElement("img");
+    photoEl.className = "product-photo";
+    photoEl.alt = product.name;
+    photoEl.loading = "lazy";
 
-  function buildCard(product) {
-    var card = document.createElement("article");
-    card.className = "product-card";
-    card.setAttribute("data-product-id", product.id);
-
-    var imageBox = document.createElement("div");
-    imageBox.className = "product-image";
-
-    var placeholder = buildPlaceholder(product);
-
-    var imgEl = document.createElement("img");
-    imgEl.className = "product-img";
-    imgEl.alt = product.name;
-    imgEl.loading = "lazy";
-    imgEl.style.display = "none";
-
-    imgEl.onload = function () {
-      imgEl.style.display = "";
-      placeholder.style.display = "none";
-      imageBox.classList.add("has-photo");
+    photoEl.onload = function () {
+      placeholder.hidden = true;
+      imageBox.classList.add("has-image");
     };
 
-    imgEl.onerror = function () {
-      imgEl.onerror = null;
-      imgEl.remove();
-      placeholder.style.display = "";
-      imageBox.classList.remove("has-photo");
+    photoEl.onerror = function () {
+      photoEl.onerror = null;
+      photoEl.remove();
+      placeholder.hidden = false;
+      imageBox.classList.remove("has-image");
     };
 
-    imgEl.src = getProductImageSrc(product);
+    photoEl.src = getProductImageSrc(product);
 
     var badgeEl = document.createElement("span");
     badgeEl.className = "product-category";
     badgeEl.textContent = product.category;
 
     imageBox.appendChild(placeholder);
-    imageBox.appendChild(imgEl);
+    imageBox.appendChild(photoEl);
     imageBox.appendChild(badgeEl);
 
     var infoBox = document.createElement("div");
