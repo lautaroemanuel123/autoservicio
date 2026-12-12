@@ -4,12 +4,13 @@ Sitio estático hecho con HTML, CSS y JavaScript, listo para publicar en GitHub
 Pages. El catálogo incluye 95 productos de ejemplo; reemplazalos por los
 productos y disponibilidad reales del autoservicio.
 
-Las imágenes se buscan desde `app.js` en Open Food Facts, Open Beauty Facts u
-Open Products Facts según la categoría. Solo se muestran fotos frontales con
-coincidencia de producto y fondo blanco; si no se encuentra una, se muestra
-un envase ilustrativo en lugar de una foto dudosa. Para agregar una foto propia,
-guardala en `images/products/` y asigná su ruta en `image` dentro del producto
-en `app.js`; también podés fijar una URL revisada en `imageUrl`.
+Las imágenes se cargan desde fotos locales o fuentes abiertas. Para productos
+envasados sin una foto local, el catálogo consulta Open Food Facts y solo usa
+resultados cuyo nombre coincide con el producto. Las verduras usan fotos de
+Wikimedia Commons con autor y licencia enlazados en cada tarjeta. Si no se
+encuentra una coincidencia confiable, se mantiene una ilustración referencial.
+Para agregar una foto propia, guardala en `img/` y asigná su ruta en `i` dentro
+del producto en `app.js`.
 
 GitHub Pages no ejecuta aplicaciones Python; si más adelante necesitás un
 servidor o guardar pedidos, habrá que alojar esa parte en otro servicio.

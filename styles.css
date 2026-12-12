@@ -294,6 +294,28 @@ h2 {
   opacity: 1;
 }
 
+.product-image-credit {
+  max-width: calc(100% - 20px);
+  padding: 4px 6px;
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  z-index: 3;
+  display: none;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 92%);
+  color: #242a25;
+  font-size: 8px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-image.has-commons-credit .product-image-credit {
+  display: block;
+}
+
 .image-placeholder {
   width: 122px;
   min-height: 158px;

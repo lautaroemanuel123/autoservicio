@@ -54,6 +54,99 @@ const IMAGENES_RESPALDO = {
     "https://images.openfoodfacts.org/images/products/706/476/669/0380/front_es.3.400.jpg" //
 };
 
+const IMAGENES_VERDURAS = {
+  "Tomate": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/500px-Tomato_je.jpg",
+    file: "Tomato je.jpg",
+    author: "Softeis",
+    license: "CC BY-SA 3.0"
+  },
+  "Papa": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/500px-Patates.jpg",
+    file: "Patates.jpg",
+    author: "Scott Bauer, USDA ARS",
+    license: "Public domain"
+  },
+  "Cebolla": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/500px-Mixed_onions.jpg",
+    file: "Mixed onions.jpg",
+    author: "Colin",
+    license: "CC BY-SA 3.0"
+  },
+  "Zanahoria": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/500px-Vegetable-Carrot-Bundle-wStalks.jpg",
+    file: "Vegetable-Carrot-Bundle-wStalks.jpg",
+    author: "Evan-Amos",
+    license: "Public domain"
+  },
+  "Lechuga": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Iceberg_lettuce_in_SB.jpg/500px-Iceberg_lettuce_in_SB.jpg",
+    file: "Iceberg lettuce in SB.jpg",
+    author: "Geographer",
+    license: "CC BY 1.0"
+  },
+  "Morrón": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Green-Yellow-Red-Pepper-2009.jpg/500px-Green-Yellow-Red-Pepper-2009.jpg",
+    file: "Green-Yellow-Red-Pepper-2009.jpg",
+    author: "Kham Tran",
+    license: "CC BY-SA 3.0"
+  },
+  "Zapallo": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/FrenchMarketPumpkinsB.jpg/500px-FrenchMarketPumpkinsB.jpg",
+    file: "FrenchMarketPumpkinsB.jpg",
+    author: "Infrogmation of New Orleans",
+    license: "CC BY-SA 3.0"
+  },
+  "Ajo": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Bulbs_of_Garlic_Displayed_For_Sale_At_A_Local_Market.jpg/500px-Bulbs_of_Garlic_Displayed_For_Sale_At_A_Local_Market.jpg",
+    file: "Bulbs of Garlic Displayed For Sale At A Local Market.jpg",
+    author: "Airypedia",
+    license: "CC BY-SA 4.0"
+  },
+  "Pepino": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/ARS_cucumber.jpg/500px-ARS_cucumber.jpg",
+    file: "ARS cucumber.jpg",
+    author: "Stephen Ausmus, USDA ARS",
+    license: "Public domain"
+  },
+  "Berenjena": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Solanum_melongena_24_08_2012_%281%29.JPG/500px-Solanum_melongena_24_08_2012_%281%29.JPG",
+    file: "Solanum melongena 24 08 2012 (1).JPG",
+    author: "Joydeep",
+    license: "CC BY-SA 3.0"
+  },
+  "Acelga": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Beta_vulgaris_cicla_0zz.jpg/500px-Beta_vulgaris_cicla_0zz.jpg",
+    file: "Beta vulgaris cicla 0zz.jpg",
+    author: "David J. Stang",
+    license: "CC BY-SA 4.0"
+  },
+  "Espinaca": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Liat_Portal_for_Foodie_Disorder_-_Fresh_spinach_from_San_Francisco_farmers_market.jpg/500px-Liat_Portal_for_Foodie_Disorder_-_Fresh_spinach_from_San_Francisco_farmers_market.jpg",
+    file: "Liat Portal for Foodie Disorder - Fresh spinach from San Francisco farmers market.jpg",
+    author: "HaJunkiyada",
+    license: "CC BY-SA 4.0"
+  },
+  "Zucchini": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/CSA-Striped-Zucchini.jpg/500px-CSA-Striped-Zucchini.jpg",
+    file: "CSA-Striped-Zucchini.jpg",
+    author: "Evan-Amos",
+    license: "Public domain"
+  },
+  "Brócoli": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Brassica_oleracea_var._italica_Calabrese_%28broccoli%29_%28SaatPilot%29.jpg/500px-Brassica_oleracea_var._italica_Calabrese_%28broccoli%29_%28SaatPilot%29.jpg",
+    file: "Brassica oleracea var. italica Calabrese (broccoli) (SaatPilot).jpg",
+    author: "Steffen Bauer",
+    license: "CC BY 4.0"
+  },
+  "Batata": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ipomoea_batatas_006.JPG/500px-Ipomoea_batatas_006.JPG",
+    file: "Ipomoea batatas 006.JPG",
+    author: "Llez",
+    license: "CC BY-SA 3.0"
+  }
+};
+
 /* =====================================================
    PRODUCTOS
    ===================================================== */
@@ -335,7 +428,80 @@ function iniciarCatalogo() {
       candidatos.push(IMAGENES_RESPALDO[producto.n]);
     }
 
+    if (IMAGENES_VERDURAS[producto.n]) {
+      candidatos.push(IMAGENES_VERDURAS[producto.n].url);
+    }
+
     return [...new Set(candidatos)];
+  }
+
+  const palabrasIgnoradasImagen = new Set([
+    "de", "del", "la", "el", "los", "las", "y", "en", "con", "sin", "para", "sabor"
+  ]);
+  const imagenesOpenFoodFactsCache = new Map();
+
+  function coincideNombreImagen(nombreProducto, nombreEncontrado) {
+    const palabrasProducto = normalizar(nombreProducto)
+      .split(/\s+/)
+      .filter(palabra =>
+        !palabrasIgnoradasImagen.has(palabra) &&
+        (palabra.length > 2 || /\d/.test(palabra))
+      );
+    const palabrasEncontradas = normalizar(nombreEncontrado).split(/\s+/);
+
+    return palabrasProducto.length > 0 &&
+      palabrasProducto.every(palabra =>
+        palabrasEncontradas.some(encontrada =>
+          encontrada === palabra ||
+          encontrada === `${palabra}s` ||
+          palabra === `${encontrada}s`
+        )
+      );
+  }
+
+  function buscarImagenesOpenFoodFacts(producto) {
+    if (producto.c === "Verduras") {
+      return Promise.resolve([]);
+    }
+
+    if (imagenesOpenFoodFactsCache.has(producto.n)) {
+      return imagenesOpenFoodFactsCache.get(producto.n);
+    }
+
+    const parametros = new URLSearchParams({
+      search_terms: producto.n,
+      search_simple: "1",
+      action: "process",
+      json: "1",
+      page_size: "24",
+      fields: "product_name,image_front_url"
+    });
+    const busqueda = fetch(
+      `https://world.openfoodfacts.net/cgi/search.pl?${parametros}`,
+      { headers: { Accept: "application/json" } }
+    ).then(respuesta => {
+      if (!respuesta.ok) {
+        throw new Error(
+          `Open Food Facts respondió HTTP ${respuesta.status} al buscar ${producto.n}.`
+        );
+      }
+
+      return respuesta.json();
+    }).then(datos => [...new Set(
+      (Array.isArray(datos.products) ? datos.products : [])
+        .filter(item =>
+          item.image_front_url &&
+          item.image_front_url.startsWith("https://") &&
+          coincideNombreImagen(producto.n, item.product_name || "")
+        )
+        .map(item => item.image_front_url)
+    )]);
+
+    imagenesOpenFoodFactsCache.set(producto.n, busqueda);
+    busqueda.catch(() => {
+      imagenesOpenFoodFactsCache.delete(producto.n);
+    });
+    return busqueda;
   }
 
   function render() {
@@ -382,6 +548,7 @@ function iniciarCatalogo() {
 
       const candidatos = obtenerCandidatosImagen(producto);
       let indiceCandidato = 0;
+      let busquedaRemotaIniciada = false;
 
       const pendiente = document.createElement("span");
       pendiente.className = "image-placeholder";
@@ -404,12 +571,18 @@ function iniciarCatalogo() {
       const imagen = document.createElement("img");
       imagen.className = "product-photo";
       imagen.src = candidatos[indiceCandidato];
-      imagen.alt = `Empaque comercial de ${producto.n}`;
+      imagen.alt = `Foto de referencia de ${producto.n}`;
       imagen.loading = "lazy";
 
       imagen.addEventListener("load", () => {
         imagenContenedor.classList.add("has-image");
         pendiente.hidden = true;
+        if (
+          IMAGENES_VERDURAS[producto.n] &&
+          imagen.src === IMAGENES_VERDURAS[producto.n].url
+        ) {
+          imagenContenedor.classList.add("has-commons-credit");
+        }
       }, { once: true });
 
       imagen.onerror = () => {
@@ -419,8 +592,33 @@ function iniciarCatalogo() {
           return;
         }
 
-        imagen.remove();
-        imagenContenedor.classList.add("image-fallback");
+        if (busquedaRemotaIniciada) {
+          imagen.remove();
+          imagenContenedor.classList.add("image-fallback");
+          return;
+        }
+
+        busquedaRemotaIniciada = true;
+        buscarImagenesOpenFoodFacts(producto).then(imagenesEncontradas => {
+          if (!imagen.isConnected) return;
+          if (!imagenesEncontradas.length) {
+            imagen.remove();
+            imagenContenedor.classList.add("image-fallback");
+            return;
+          }
+
+          const primerIndiceRemoto = candidatos.length;
+          candidatos.push(...imagenesEncontradas);
+          indiceCandidato = primerIndiceRemoto;
+          imagen.src = candidatos[indiceCandidato];
+        }).catch(error => {
+          console.warn(
+            `No se pudo buscar una foto para ${producto.n}; se usará la ilustración.`,
+            error
+          );
+          imagen.remove();
+          imagenContenedor.classList.add("image-fallback");
+        });
       };
 
       const etiqueta = document.createElement("span");
@@ -428,6 +626,22 @@ function iniciarCatalogo() {
       etiqueta.textContent = producto.c;
 
       imagenContenedor.append(imagen, pendiente, etiqueta);
+
+      const datosCredito = IMAGENES_VERDURAS[producto.n];
+      if (datosCredito) {
+        const credito = document.createElement("a");
+        credito.className = "product-image-credit";
+        credito.href =
+          `https://commons.wikimedia.org/wiki/${encodeURIComponent(
+            `File:${datosCredito.file}`
+          )}`;
+        credito.target = "_blank";
+        credito.rel = "noopener noreferrer";
+        credito.textContent =
+          `Foto: ${datosCredito.author} · ${datosCredito.license}`;
+        credito.setAttribute("aria-label", `Crédito de la foto de ${producto.n}`);
+        imagenContenedor.appendChild(credito);
+      }
 
       const info = document.createElement("div");
       info.className = "product-info";
