@@ -6,6 +6,21 @@
 
 const BASE_IMAGENES = "img/";
 
+const ICONOS_CATEGORIA = {
+  "Almacén": "🌾",
+  "Desayuno y merienda": "☕",
+  "Bebidas": "🥤",
+  "Bebidas energéticas": "⚡",
+  "Bebidas en polvo": "🍋",
+  "Lácteos y frescos": "🥛",
+  "Verduras": "🥬",
+  "Comidas rápidas": "🍜",
+  "Limpieza": "🧽",
+  "Higiene personal": "🧴",
+  "Golosinas y snacks": "🍫",
+  "Enlatados y conservas": "🥫"
+};
+
 /*
   Respaldo con URLs reales verificadas en búsqueda web para productos
   del catálogo. La ruta local por empresa tiene prioridad primero.
@@ -368,6 +383,24 @@ function iniciarCatalogo() {
       const candidatos = obtenerCandidatosImagen(producto);
       let indiceCandidato = 0;
 
+      const pendiente = document.createElement("span");
+      pendiente.className = "image-placeholder";
+      pendiente.setAttribute("aria-hidden", "true");
+
+      const emoji = document.createElement("span");
+      emoji.className = "placeholder-emoji";
+      emoji.textContent = ICONOS_CATEGORIA[producto.c] || "🛍️";
+
+      const tituloPendiente = document.createElement("span");
+      tituloPendiente.className = "placeholder-caption";
+      tituloPendiente.textContent = producto.n;
+
+      const notaPendiente = document.createElement("span");
+      notaPendiente.className = "placeholder-note";
+      notaPendiente.textContent = "Ilustración referencial";
+
+      pendiente.append(emoji, tituloPendiente, notaPendiente);
+
       const imagen = document.createElement("img");
       imagen.className = "product-photo";
       imagen.src = candidatos[indiceCandidato];
@@ -376,6 +409,7 @@ function iniciarCatalogo() {
 
       imagen.addEventListener("load", () => {
         imagenContenedor.classList.add("has-image");
+        pendiente.hidden = true;
       }, { once: true });
 
       imagen.onerror = () => {
@@ -387,31 +421,13 @@ function iniciarCatalogo() {
 
         imagen.remove();
         imagenContenedor.classList.add("image-fallback");
-
-        const pendiente = document.createElement("span");
-        pendiente.className = "image-placeholder";
-
-        const emoji = document.createElement("span");
-        emoji.className = "placeholder-emoji";
-        emoji.textContent = "🛒";
-
-        const tituloPendiente = document.createElement("span");
-        tituloPendiente.className = "placeholder-caption";
-        tituloPendiente.textContent = producto.n;
-
-        const notaPendiente = document.createElement("span");
-        notaPendiente.className = "placeholder-note";
-        notaPendiente.textContent = "Imagen no disponible";
-
-        pendiente.append(emoji, tituloPendiente, notaPendiente);
-        imagenContenedor.appendChild(pendiente);
       };
 
       const etiqueta = document.createElement("span");
       etiqueta.className = "product-category";
       etiqueta.textContent = producto.c;
 
-      imagenContenedor.append(imagen, etiqueta);
+      imagenContenedor.append(imagen, pendiente, etiqueta);
 
       const info = document.createElement("div");
       info.className = "product-info";
