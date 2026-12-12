@@ -51,10 +51,30 @@ const IMAGENES_RESPALDO = {
   "Dulce de leche":
     "https://images.openfoodfacts.org/images/products/779/482/000/0885/front_fr.3.400.jpg", //
   "Monster Energy Original":
-    "https://images.openfoodfacts.org/images/products/706/476/669/0380/front_es.3.400.jpg" //
+    "https://images.openfoodfacts.org/images/products/706/476/669/0380/front_es.3.400.jpg",
+  "Harina 00":
+    "https://images.openfoodfacts.net/images/products/801/460/125/0315/front_es.17.400.jpg",
+  "Té":
+    "https://images.openfoodfacts.net/images/products/840/200/100/9846/front_es.3.400.jpg",
+  "Tang en polvo sabor limón":
+    "https://images.openfoodfacts.net/images/products/762/221/086/4154/front_es.5.400.jpg",
+  "Monster Rehab Peach Tea":
+    "https://images.openfoodfacts.net/images/products/007/084/703/8108/front_fr.3.400.jpg",
+  "Esponja de cocina":
+    "https://images.openproductsfacts.org/images/products/848/000/071/3421/front_en.20.400.jpg",
+  "Jabón de tocador":
+    "https://images.openbeautyfacts.org/images/products/750/102/600/6807/front_es.3.400.jpg",
+  "Pasta dental":
+    "https://images.openbeautyfacts.org/images/products/750/102/600/9396/front_es.12.400.jpg",
+  "Chocolate Arcor":
+    "https://images.openfoodfacts.net/images/products/779/058/010/3484/front_es.41.400.jpg",
+  "Chocolate":
+    "https://images.openfoodfacts.net/images/products/356/007/127/6539/front_es.33.400.jpg",
+  "Choclo en lata":
+    "https://images.openfoodfacts.net/images/products/784/004/502/9382/front_es.3.400.jpg"
 };
 
-const IMAGENES_VERDURAS = {
+const IMAGENES_WIKIMEDIA = {
   "Tomate": {
     url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/500px-Tomato_je.jpg",
     file: "Tomato je.jpg",
@@ -144,6 +164,13 @@ const IMAGENES_VERDURAS = {
     file: "Ipomoea batatas 006.JPG",
     author: "Llez",
     license: "CC BY-SA 3.0"
+  },
+  "Ramen Arcor jamón y queso": {
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/A_bowl_of_ramen_in_Osaka%2C_Japan.jpg/500px-A_bowl_of_ramen_in_Osaka%2C_Japan.jpg",
+    file: "A bowl of ramen in Osaka, Japan.jpg",
+    author: "Joli Rumi",
+    license: "CC BY-SA 4.0",
+    note: "Imagen ilustrativa; no es el envase"
   }
 };
 
@@ -428,8 +455,8 @@ function iniciarCatalogo() {
       candidatos.push(IMAGENES_RESPALDO[producto.n]);
     }
 
-    if (IMAGENES_VERDURAS[producto.n]) {
-      candidatos.push(IMAGENES_VERDURAS[producto.n].url);
+    if (IMAGENES_WIKIMEDIA[producto.n]) {
+      candidatos.push(IMAGENES_WIKIMEDIA[producto.n].url);
     }
 
     return [...new Set(candidatos)];
@@ -438,14 +465,14 @@ function iniciarCatalogo() {
   const palabrasIgnoradasImagen = new Set([
     "de", "del", "la", "el", "los", "las", "y", "en", "con", "sin", "para", "sabor"
   ]);
-  const imagenesOpenFoodFactsCache = new Map();
+  const imagenesCatalogoCache = new Map();
 
   function coincideNombreImagen(nombreProducto, nombreEncontrado) {
     const palabrasProducto = normalizar(nombreProducto)
       .split(/\s+/)
       .filter(palabra =>
         !palabrasIgnoradasImagen.has(palabra) &&
-        (palabra.length > 2 || /\d/.test(palabra))
+        (palabra.length > 2 || palabra === "te" || /\d/.test(palabra))
       );
     const palabrasEncontradas = normalizar(nombreEncontrado).split(/\s+/);
 
@@ -459,15 +486,20 @@ function iniciarCatalogo() {
       );
   }
 
-  function buscarImagenesOpenFoodFacts(producto) {
-    if (producto.c === "Verduras") {
+  function buscarImagenesCatalogo(producto) {
+    if (IMAGENES_WIKIMEDIA[producto.n]) {
       return Promise.resolve([]);
     }
 
-    if (imagenesOpenFoodFactsCache.has(producto.n)) {
-      return imagenesOpenFoodFactsCache.get(producto.n);
+    if (imagenesCatalogoCache.has(producto.n)) {
+      return imagenesCatalogoCache.get(producto.n);
     }
 
+    const fuente = producto.c === "Higiene personal"
+      ? { nombre: "Open Beauty Facts", url: "https://world.openbeautyfacts.org" }
+      : producto.c === "Limpieza"
+        ? { nombre: "Open Products Facts", url: "https://world.openproductsfacts.org" }
+        : { nombre: "Open Food Facts", url: "https://world.openfoodfacts.net" };
     const parametros = new URLSearchParams({
       search_terms: producto.n,
       search_simple: "1",
@@ -477,12 +509,12 @@ function iniciarCatalogo() {
       fields: "product_name,image_front_url"
     });
     const busqueda = fetch(
-      `https://world.openfoodfacts.net/cgi/search.pl?${parametros}`,
+      `${fuente.url}/cgi/search.pl?${parametros}`,
       { headers: { Accept: "application/json" } }
     ).then(respuesta => {
       if (!respuesta.ok) {
         throw new Error(
-          `Open Food Facts respondió HTTP ${respuesta.status} al buscar ${producto.n}.`
+          `${fuente.nombre} respondió HTTP ${respuesta.status} al buscar ${producto.n}.`
         );
       }
 
@@ -497,9 +529,9 @@ function iniciarCatalogo() {
         .map(item => item.image_front_url)
     )]);
 
-    imagenesOpenFoodFactsCache.set(producto.n, busqueda);
+    imagenesCatalogoCache.set(producto.n, busqueda);
     busqueda.catch(() => {
-      imagenesOpenFoodFactsCache.delete(producto.n);
+      imagenesCatalogoCache.delete(producto.n);
     });
     return busqueda;
   }
@@ -578,8 +610,8 @@ function iniciarCatalogo() {
         imagenContenedor.classList.add("has-image");
         pendiente.hidden = true;
         if (
-          IMAGENES_VERDURAS[producto.n] &&
-          imagen.src === IMAGENES_VERDURAS[producto.n].url
+          IMAGENES_WIKIMEDIA[producto.n] &&
+          imagen.src === IMAGENES_WIKIMEDIA[producto.n].url
         ) {
           imagenContenedor.classList.add("has-commons-credit");
         }
@@ -599,7 +631,7 @@ function iniciarCatalogo() {
         }
 
         busquedaRemotaIniciada = true;
-        buscarImagenesOpenFoodFacts(producto).then(imagenesEncontradas => {
+        buscarImagenesCatalogo(producto).then(imagenesEncontradas => {
           if (!imagen.isConnected) return;
           if (!imagenesEncontradas.length) {
             imagen.remove();
@@ -627,7 +659,7 @@ function iniciarCatalogo() {
 
       imagenContenedor.append(imagen, pendiente, etiqueta);
 
-      const datosCredito = IMAGENES_VERDURAS[producto.n];
+      const datosCredito = IMAGENES_WIKIMEDIA[producto.n];
       if (datosCredito) {
         const credito = document.createElement("a");
         credito.className = "product-image-credit";
@@ -637,8 +669,11 @@ function iniciarCatalogo() {
           )}`;
         credito.target = "_blank";
         credito.rel = "noopener noreferrer";
+        const aclaracionFoto = datosCredito.note
+          ? `${datosCredito.note} · `
+          : "";
         credito.textContent =
-          `Foto: ${datosCredito.author} · ${datosCredito.license}`;
+          `${aclaracionFoto}Foto: ${datosCredito.author} · ${datosCredito.license}`;
         credito.setAttribute("aria-label", `Crédito de la foto de ${producto.n}`);
         imagenContenedor.appendChild(credito);
       }
