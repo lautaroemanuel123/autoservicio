@@ -71,7 +71,9 @@ const IMAGENES_RESPALDO = {
   "Chocolate":
     "https://images.openfoodfacts.net/images/products/356/007/127/6539/front_es.33.400.jpg",
   "Choclo en lata":
-    "https://images.openfoodfacts.net/images/products/784/004/502/9382/front_es.3.400.jpg"
+    "https://images.openfoodfacts.net/images/products/784/004/502/9382/front_es.3.400.jpg",
+  "Limpiador de pisos":
+    "https://images.openproductsfacts.org/images/products/777/121/400/8245/front_es.4.400.jpg"
 };
 
 const IMAGENES_WIKIMEDIA = {
